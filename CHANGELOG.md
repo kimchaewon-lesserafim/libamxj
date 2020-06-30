@@ -1,0 +1,108 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+
+## Release 0.1.3 - 2020-06-30(07:45:20 +0000)
+
+### Changes 
+
+- Scrubs Component.* files
+
+## Release 0.1.2 - 2020-06-29(16:22:07 +0000)
+
+### New
+
+- Support for legacy SAH build system
+
+## Release 0.1.1 - 2020-06-26(16:46:05 +0000)
+
+### New
+
+- Copybara file
+- Adds support for new variant types
+
+### Changes
+
+- Build libraries in target specific output directory
+
+## Release 0.1.0 - 2020-06-19(13:03:56 +0000)
+
+### New
+
+- Adds support for amx timestamp variant, is converted to a string in json
+
+## Release 0.0.8 - 2020-06-16(10:55:41 +0000)
+
+### Changes
+
+- Update license to BSD+patent
+- Collects unit test results
+
+## Release 0.0.7 - 2020-03-31(08:43:22 +0000)
+
+### Changes
+
+- Adds gcovr summary in text file
+
+## Release 0.0.6 - 2020-02-24(11:43:49 +0000)
+
+### Changes
+
+- Uses yml templates for gitlab ci/cd
+- Makefile - parse version number
+- Makefile - Corrects -Wl,-soname in linking, no version in soname
+- Updates README.md
+
+### Fixes
+
+- Issue 1-fix-public-header-files - removed foreign header includes
+
+## Release 0.0.5 - 2020-02-20(13:02:19 +0000)
+
+### Fixes
+
+- Update makefile - remove strip when installing
+
+### Changes
+
+- Update README.md
+- Update CONTRIBUTING.md
+
+## Release 0.0.4 - 2020-01-21(09:31:34 +0100)
+
+### Fixes 
+
+- Do not overwrite install_lib_dir when already set
+- Makefiles to accommodate for archlinux pkgbuild
+
+## Release 0.0.3 - 2019-11-23(12:50:55 +0000)
+
+### Fixes
+
+- Code style
+  - Fixed all assert macros, label is passed as argument (issue 1)
+
+- Reading from stream
+  - Stream with multiple json are correctly handled
+
+### changes
+
+- API updates to support multiple json from stream or file
+
+## Release 0.0.2 - 2019-11-16(09:03:39 +0000)
+
+### Fixes
+
+- Debian packaging
+  - Package name
+  - Create symbolic link to so file in deb package
+
+## Release 0.0.1 - 2019-11-14(19:10:13 +0000)
+
+- Initial version
