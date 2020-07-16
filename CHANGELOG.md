@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.1.5 - 2020-07-13(05:16:42 +0000)
+
+### Changes
+
+- Update makefiles for SAH legacy build systems
+
+## Release 0.1.4 - 2020-07-05(14:49:00 +0000)
+
+### Changes
+
+- Uses std=c11 instead of std=c18 to support older compilers
+
 ## Release 0.1.3 - 2020-06-30(07:45:20 +0000)
 
 ### Changes 
