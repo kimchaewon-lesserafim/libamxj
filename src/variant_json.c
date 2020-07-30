@@ -60,7 +60,6 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include <stdio.h>
 
 #include <yajl/yajl_gen.h>
 #include <yajl/yajl_parse.h>

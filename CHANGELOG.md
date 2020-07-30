@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.1.6 - 2020-07-22(18:17:21 +0000)
+
+### Changes
+
+- Adds RAW_VERSION to makefile.inc, VERSION must be X.Y.Z or X.Y.Z-HASH
+
+### Fixes
+
+- Compilation issue with frotified musl
+
 ## Release 0.1.5 - 2020-07-13(05:16:42 +0000)
 
 ### Changes

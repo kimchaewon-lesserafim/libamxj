@@ -63,6 +63,9 @@
 #include <string.h>
 #include <stdlib.h>
 
+#include <yajl/yajl_gen.h>
+
+#include <amxc/amxc.h>
 #include <amxj/amxj_variant.h>
 
 static amxc_var_t *read_config(const char *file) {
