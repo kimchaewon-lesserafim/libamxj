@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.1.8 - 2020-08-20(12:47:40 +0000)
+
+### Fixes 
+
+- set correct MAJOR number on libraries for internal builds
+
 ## Release 0.1.7 - 2020-08-04(05:01:32 +0000)
 
 ### Changes
