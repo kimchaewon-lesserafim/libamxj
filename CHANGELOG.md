@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## Release 0.1.10 - 2020-09-03(13:40:10 +0000)
+
+### Fixes
+
+- add vesrion_prefix to make
+
+## Release 0.1.9 - 2020-09-03(05:19:10 +0000)
+
+### Fixes
+
+- Fixes g++ compilation warnings and errors
+
+### Changes
+
+- Add version prefix to support legacy build system
+- Turn documentation generation off in build pipelines
 
 ## Release 0.1.8 - 2020-08-20(12:47:40 +0000)
 

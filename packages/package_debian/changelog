@@ -1,3 +1,17 @@
+libamxj (0.1.10) unstable; urgency=medium
+
+  * add version_prefix to make
+
+ -- Peter De Herdt <peter.deherdt@softathome.com>  Thu, 03 Sep 2020 13:40:18 +0000
+
+libamxj (0.1.9) unstable; urgency=medium
+
+  * Fixes g++ compilation warnings and errors
+  * Add version prefix to support legacy build system
+  * Turn documentation generation off in build pipelines
+
+ -- Peter De Herdt <peter.deherdt@softathome.com>  Thu, 03 Sep 2020 05:19:18 +0000
+
 libamxj (0.1.8) unstable; urgency=medium
 
   * set correct MAJOR number on libraries for internal builds

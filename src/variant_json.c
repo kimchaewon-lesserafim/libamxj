@@ -79,7 +79,7 @@ static void variant_json_yajl_print(void *ctx, const char *str, size_t len) {
 
 static int variant_json_init(amxc_var_t * const var) {
     int retval = -1;
-    variant_json_t *var_json = calloc(1, sizeof(variant_json_t));
+    variant_json_t *var_json = (variant_json_t *) calloc(1, sizeof(variant_json_t));
     when_null(var_json, exit);
 
     var_json->gen = yajl_gen_alloc(NULL);
@@ -150,6 +150,10 @@ static amxc_var_type_t variant_json = {
     .compare = NULL,
     .get_key = NULL,
     .set_key = NULL,
+    .get_index = NULL,
+    .set_index = NULL,
+    .type_id = 0,
+    .hit = { .ait = NULL, .key = NULL, .next = NULL },
     .name = AMXC_VAR_NAME_JSON
 };
 

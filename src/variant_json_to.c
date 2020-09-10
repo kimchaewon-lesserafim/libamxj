@@ -217,7 +217,7 @@ static int variant_json_parse_key(void *ctx,
     amxc_llist_it_t *stack_it = amxc_lstack_pop(&var_json->var_stack);
     amxc_var_t *var = amxc_var_from_llist_it(stack_it);
     amxc_var_t *var_val = NULL;
-    char key[stringLen + 1];
+    char *key = (char *) calloc(1, stringLen + 1);
 
     memcpy(key, stringVal, stringLen);
     key[stringLen] = 0;
@@ -234,6 +234,7 @@ static int variant_json_parse_key(void *ctx,
     retval = 1;
 
 exit:
+    free(key);
     return retval;
 }
 
@@ -337,7 +338,7 @@ static int variant_json_convert_to_any(amxc_var_t * const dest,
     // dest variant is something else
     int retval = -1;
     const char *json_str = NULL;
-    yajl_status status = 0;
+    yajl_status status = yajl_status_ok;
     variant_json_t *var_json = (variant_json_t *) src->data.data;
 
     var_json->parse = yajl_alloc(&jayl_parse_cb, NULL, var_json);
@@ -399,7 +400,7 @@ int amxj_reader_new(variant_json_t **reader) {
     amxc_var_t *var = NULL;
     when_null(reader, exit);
 
-    *reader = calloc(1, sizeof(variant_json_t));
+    *reader = (variant_json_t *) calloc(1, sizeof(variant_json_t));
     when_null(*reader, exit);
     (*reader)->parse = yajl_alloc(&jayl_parse_cb, NULL, *reader);
     when_null((*reader)->parse, exit);

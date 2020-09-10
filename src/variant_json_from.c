@@ -305,7 +305,7 @@ int amxj_writer_new(variant_json_t **writer, const amxc_var_t * const var) {
     when_null(writer, exit);
     when_null(var, exit);
 
-    *writer = calloc(1, sizeof(variant_json_t));
+    *writer = (variant_json_t *) calloc(1, sizeof(variant_json_t));
     when_null(*writer, exit);
     (*writer)->gen = yajl_gen_alloc(NULL);
     when_null((*writer)->gen, exit);
