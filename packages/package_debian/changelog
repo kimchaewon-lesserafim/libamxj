@@ -1,3 +1,9 @@
+libamxj (0.2.0) unstable; urgency=medium
+
+  * Updates code style
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Fri, 02 Oct 2020 13:32:31 +0000
+
 libamxj (0.1.10) unstable; urgency=medium
 
   * add version_prefix to make

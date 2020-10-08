@@ -61,9 +61,9 @@
 #ifndef __TEST_AMXJ_READER_H__
 #define __TEST_AMXJ_READER_H__
 
-void test_amxj_reader_new_delete(void **state);
-void test_amxj_reader(void **state);
-void test_amxj_reader_invalid(void **state);
-void test_amxj_reader_multiple(void **state);
+void test_amxj_reader_new_delete(void** state);
+void test_amxj_reader(void** state);
+void test_amxj_reader_invalid(void** state);
+void test_amxj_reader_multiple(void** state);
 
 #endif // __TEST_AMXJ_READER_H__

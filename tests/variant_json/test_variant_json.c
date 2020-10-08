@@ -85,9 +85,9 @@
 
 #define UNUSED __attribute__((unused))
 
-void test_variant_json_init(UNUSED void **state) {
+void test_variant_json_init(UNUSED void** state) {
     amxc_var_t var;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
     assert_int_equal(amxc_var_set_type(&var, AMXC_VAR_ID_JSON), 0);
@@ -101,10 +101,10 @@ void test_variant_json_init(UNUSED void **state) {
     amxc_var_clean(&var);
 }
 
-void test_variant_json_copy(UNUSED void **state) {
+void test_variant_json_copy(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t var_copy;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&var_copy);
@@ -127,10 +127,10 @@ void test_variant_json_copy(UNUSED void **state) {
     amxc_var_clean(&var_copy);
 }
 
-void test_variant_json_from_null(UNUSED void **state) {
+void test_variant_json_from_null(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t src;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&src);
@@ -148,10 +148,10 @@ void test_variant_json_from_null(UNUSED void **state) {
     amxc_var_clean(&src);
 }
 
-void test_variant_json_from_string(UNUSED void **state) {
+void test_variant_json_from_string(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t src;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&src);
@@ -193,10 +193,10 @@ void test_variant_json_from_string(UNUSED void **state) {
     amxc_var_clean(&src);
 }
 
-void test_variant_json_from_number(UNUSED void **state) {
+void test_variant_json_from_number(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t src;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&src);
@@ -227,10 +227,10 @@ void test_variant_json_from_number(UNUSED void **state) {
     amxc_var_clean(&src);
 }
 
-void test_variant_json_from_bool(UNUSED void **state) {
+void test_variant_json_from_bool(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t src;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&src);
@@ -261,10 +261,10 @@ void test_variant_json_from_bool(UNUSED void **state) {
     amxc_var_clean(&src);
 }
 
-void test_variant_json_from_ts(UNUSED void **state) {
+void test_variant_json_from_ts(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t src;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_ts_t now;
 
@@ -285,11 +285,11 @@ void test_variant_json_from_ts(UNUSED void **state) {
     amxc_var_clean(&src);
 }
 
-void test_variant_json_from_llist(UNUSED void **state) {
+void test_variant_json_from_llist(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t helper;
     amxc_var_t src;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&helper);
@@ -315,11 +315,11 @@ void test_variant_json_from_llist(UNUSED void **state) {
     amxc_var_clean(&src);
 }
 
-void test_variant_json_from_htable(UNUSED void **state) {
+void test_variant_json_from_htable(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t helper;
     amxc_var_t src;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&helper);
@@ -345,10 +345,10 @@ void test_variant_json_from_htable(UNUSED void **state) {
     amxc_var_clean(&src);
 }
 
-void test_variant_json_from_jstring(UNUSED void **state) {
+void test_variant_json_from_jstring(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t src;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&src);
@@ -372,9 +372,9 @@ void test_variant_json_from_jstring(UNUSED void **state) {
     amxc_var_clean(&src);
 }
 
-void test_variant_json_set_get(UNUSED void **state) {
+void test_variant_json_set_get(UNUSED void** state) {
     amxc_var_t var;
-    const char *json_string = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
 
@@ -407,12 +407,12 @@ void test_variant_json_set_get(UNUSED void **state) {
     amxc_var_clean(&var);
 }
 
-void test_variant_json_convert_to_htable(UNUSED void **state) {
+void test_variant_json_convert_to_htable(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t converted_var;
-    const amxc_var_t *part;
-    const char *string = NULL;
-    const amxc_htable_t *submap = NULL;
+    const amxc_var_t* part;
+    const char* string = NULL;
+    const amxc_htable_t* submap = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&converted_var);
@@ -465,12 +465,12 @@ void test_variant_json_convert_to_htable(UNUSED void **state) {
     amxc_var_clean(&converted_var);
 }
 
-void test_variant_json_convert_to_list(UNUSED void **state) {
+void test_variant_json_convert_to_list(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t converted_var;
-    const amxc_var_t *part;
-    const char *string = NULL;
-    const amxc_llist_t *sublist = NULL;
+    const amxc_var_t* part;
+    const char* string = NULL;
+    const amxc_llist_t* sublist = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&converted_var);
@@ -522,7 +522,7 @@ void test_variant_json_convert_to_list(UNUSED void **state) {
     amxc_var_clean(&converted_var);
 }
 
-void test_variant_json_convert_to_null(UNUSED void **state) {
+void test_variant_json_convert_to_null(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t converted_var;
 
@@ -538,7 +538,7 @@ void test_variant_json_convert_to_null(UNUSED void **state) {
     amxc_var_clean(&converted_var);
 }
 
-void test_variant_json_convert_to_bool(UNUSED void **state) {
+void test_variant_json_convert_to_bool(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t converted_var;
 
@@ -555,7 +555,7 @@ void test_variant_json_convert_to_bool(UNUSED void **state) {
     amxc_var_clean(&converted_var);
 }
 
-void test_variant_json_convert_to_number(UNUSED void **state) {
+void test_variant_json_convert_to_number(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t converted_var;
 
@@ -572,7 +572,7 @@ void test_variant_json_convert_to_number(UNUSED void **state) {
     amxc_var_clean(&converted_var);
 }
 
-void test_variant_json_convert_to_double(UNUSED void **state) {
+void test_variant_json_convert_to_double(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t converted_var;
 
@@ -589,7 +589,7 @@ void test_variant_json_convert_to_double(UNUSED void **state) {
     amxc_var_clean(&converted_var);
 }
 
-void test_variant_json_convert_to_any(UNUSED void **state) {
+void test_variant_json_convert_to_any(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t converted_var;
 

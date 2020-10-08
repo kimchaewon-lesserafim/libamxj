@@ -61,7 +61,7 @@
 #ifndef __TEST_AMXJ_WRITER_CUSTOM_H__
 #define __TEST_AMXJ_WRITER_CUSTOM_H__
 
-void test_amxj_convert_custom_to_json(void **state);
-void test_amxj_writer_write_contact_variant(void **state);
+void test_amxj_convert_custom_to_json(void** state);
+void test_amxj_writer_write_contact_variant(void** state);
 
 #endif // __TEST_AMXJ_WRITER_CUSTOM_H__

@@ -68,11 +68,11 @@
 #include <amxc/amxc.h>
 #include <amxj/amxj_variant.h>
 
-static amxc_var_t *read_config(const char *file) {
+static amxc_var_t* read_config(const char* file) {
     int read_length = 0;
     int fd = open(file, O_RDONLY);
-    amxc_var_t *var = NULL;
-    variant_json_t *reader = NULL;
+    amxc_var_t* var = NULL;
+    variant_json_t* reader = NULL;
 
     amxj_reader_new(&reader);
 
@@ -88,11 +88,11 @@ static amxc_var_t *read_config(const char *file) {
     return var;
 }
 
-static int write_config(const char *file, amxc_var_t *var) {
+static int write_config(const char* file, amxc_var_t* var) {
     int write_length = 0;
     int fd = open(file, O_WRONLY | O_CREAT, 0644);
 
-    variant_json_t *writer = NULL;
+    variant_json_t* writer = NULL;
 
     amxj_writer_new(&writer, var);
     write_length = amxj_write(writer, fd);
@@ -103,7 +103,7 @@ static int write_config(const char *file, amxc_var_t *var) {
     return write_length;
 }
 
-static int set_var(amxc_var_t *var, const char *value) {
+static int set_var(amxc_var_t* var, const char* value) {
     int retval = -1;
     amxc_var_t new_val;
     amxc_var_init(&new_val);
@@ -115,11 +115,11 @@ static int set_var(amxc_var_t *var, const char *value) {
     return retval;
 }
 
-int main(int argc, char **argv) {
-    amxc_var_t *oci_config = NULL;
-    amxc_var_t *value = NULL;
-    char *txt = NULL;
-    char *path_dup = NULL;
+int main(int argc, char** argv) {
+    amxc_var_t* oci_config = NULL;
+    amxc_var_t* value = NULL;
+    char* txt = NULL;
+    char* path_dup = NULL;
 
     if(argc < 2) {
         return -1;

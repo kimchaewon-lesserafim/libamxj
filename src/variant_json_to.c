@@ -75,11 +75,11 @@
 #define AMXJ_READ_BUFFER_SIZE 8192
 
 // TODO: Refactor function - too long
-static amxc_var_t *variant_json_parse(void *ctx, uint32_t type) {
-    amxc_var_t *retval = NULL;
-    variant_json_t *var_json = (variant_json_t *) ctx;
-    amxc_llist_it_t *stack_it = amxc_lstack_pop(&var_json->var_stack);
-    amxc_var_t *var = amxc_var_from_llist_it(stack_it);
+static amxc_var_t* variant_json_parse(void* ctx, uint32_t type) {
+    amxc_var_t* retval = NULL;
+    variant_json_t* var_json = (variant_json_t*) ctx;
+    amxc_llist_it_t* stack_it = amxc_lstack_pop(&var_json->var_stack);
+    amxc_var_t* var = amxc_var_from_llist_it(stack_it);
 
     if((var_json->parse_state == amxj_reader_start) ||
        (var_json->parse_state == amxj_reader_start_verify)) {
@@ -95,7 +95,7 @@ static amxc_var_t *variant_json_parse(void *ctx, uint32_t type) {
         retval = var;
     } else {
         if(amxc_var_type_of(var) == AMXC_VAR_ID_LIST) {
-            amxc_var_t *new_var = NULL;
+            amxc_var_t* new_var = NULL;
             amxc_var_new(&new_var);
             when_null(new_var, exit);
             amxc_var_set_type(new_var, type);
@@ -112,7 +112,7 @@ static amxc_var_t *variant_json_parse(void *ctx, uint32_t type) {
             }
             retval = new_var;
         } else {
-            amxc_var_t *var_top = NULL;
+            amxc_var_t* var_top = NULL;
             when_failed(amxc_var_set_type(var, type), exit);
             // top of stack should be a variant containing a htable
             stack_it = amxc_lstack_peek(&var_json->var_stack);
@@ -138,10 +138,10 @@ exit:
     return retval;
 }
 
-static int variant_json_parse_null(void *ctx) {
+static int variant_json_parse_null(void* ctx) {
     int retval = 0;
 
-    amxc_var_t *var = variant_json_parse(ctx, AMXC_VAR_ID_NULL);
+    amxc_var_t* var = variant_json_parse(ctx, AMXC_VAR_ID_NULL);
     when_null(var, exit);
 
     retval = 1;
@@ -150,10 +150,10 @@ exit:
     return retval;
 }
 
-static int variant_json_parse_boolean(void *ctx, int boolean) {
+static int variant_json_parse_boolean(void* ctx, int boolean) {
     int retval = 0;
 
-    amxc_var_t *var = variant_json_parse(ctx, AMXC_VAR_ID_BOOL);
+    amxc_var_t* var = variant_json_parse(ctx, AMXC_VAR_ID_BOOL);
     when_null(var, exit);
 
     when_failed(amxc_var_set(bool, var, boolean == 0 ? false : true), exit);
@@ -164,10 +164,10 @@ exit:
     return retval;
 }
 
-static int variant_json_parse_integer(void *ctx, long long integer) {
+static int variant_json_parse_integer(void* ctx, long long integer) {
     int retval = 0;
 
-    amxc_var_t *var = variant_json_parse(ctx, AMXC_VAR_ID_INT64);
+    amxc_var_t* var = variant_json_parse(ctx, AMXC_VAR_ID_INT64);
     when_null(var, exit);
 
     when_failed(amxc_var_set(int64_t, var, integer), exit);
@@ -178,10 +178,10 @@ exit:
     return retval;
 }
 
-static int variant_json_parse_double(void *ctx, double d) {
+static int variant_json_parse_double(void* ctx, double d) {
     int retval = 0;
 
-    amxc_var_t *var = variant_json_parse(ctx, AMXC_VAR_ID_DOUBLE);
+    amxc_var_t* var = variant_json_parse(ctx, AMXC_VAR_ID_DOUBLE);
     when_null(var, exit);
 
     when_failed(amxc_var_set(double, var, d), exit);
@@ -192,15 +192,15 @@ exit:
     return retval;
 }
 
-static int variant_json_parse_string(void *ctx,
-                                     const unsigned char *stringVal,
+static int variant_json_parse_string(void* ctx,
+                                     const unsigned char* stringVal,
                                      size_t stringLen) {
     int retval = 0;
 
-    amxc_var_t *var = variant_json_parse(ctx, AMXC_VAR_ID_CSTRING);
+    amxc_var_t* var = variant_json_parse(ctx, AMXC_VAR_ID_CSTRING);
     when_null(var, exit);
 
-    when_failed(amxc_var_set(cstring_t, var, (const char *) stringVal), exit);
+    when_failed(amxc_var_set(cstring_t, var, (const char*) stringVal), exit);
     var->data.s[stringLen] = 0;
 
     retval = 1;
@@ -209,15 +209,15 @@ exit:
     return retval;
 }
 
-static int variant_json_parse_key(void *ctx,
-                                  const unsigned char *stringVal,
+static int variant_json_parse_key(void* ctx,
+                                  const unsigned char* stringVal,
                                   size_t stringLen) {
     int retval = 0;
-    variant_json_t *var_json = (variant_json_t *) ctx;
-    amxc_llist_it_t *stack_it = amxc_lstack_pop(&var_json->var_stack);
-    amxc_var_t *var = amxc_var_from_llist_it(stack_it);
-    amxc_var_t *var_val = NULL;
-    char *key = (char *) calloc(1, stringLen + 1);
+    variant_json_t* var_json = (variant_json_t*) ctx;
+    amxc_llist_it_t* stack_it = amxc_lstack_pop(&var_json->var_stack);
+    amxc_var_t* var = amxc_var_from_llist_it(stack_it);
+    amxc_var_t* var_val = NULL;
+    char* key = (char*) calloc(1, stringLen + 1);
 
     memcpy(key, stringVal, stringLen);
     key[stringLen] = 0;
@@ -238,10 +238,10 @@ exit:
     return retval;
 }
 
-static int amxj_reader_start_map(void *ctx) {
+static int amxj_reader_start_map(void* ctx) {
     int retval = 0;
 
-    amxc_var_t *var = variant_json_parse(ctx, AMXC_VAR_ID_HTABLE);
+    amxc_var_t* var = variant_json_parse(ctx, AMXC_VAR_ID_HTABLE);
     when_null(var, exit);
 
     retval = 1;
@@ -250,12 +250,12 @@ exit:
     return retval;
 }
 
-static int variant_json_parse_end_map(void *ctx) {
+static int variant_json_parse_end_map(void* ctx) {
     int retval = 0;
-    variant_json_t *var_json = (variant_json_t *) ctx;
-    amxc_llist_it_t *stack_it = amxc_lstack_pop(&var_json->var_stack);
-    amxc_var_t *var = amxc_var_from_llist_it(stack_it);
-    amxc_var_t *var_top = NULL;
+    variant_json_t* var_json = (variant_json_t*) ctx;
+    amxc_llist_it_t* stack_it = amxc_lstack_pop(&var_json->var_stack);
+    amxc_var_t* var = amxc_var_from_llist_it(stack_it);
+    amxc_var_t* var_top = NULL;
 
     when_true(amxc_var_type_of(var) != AMXC_VAR_ID_HTABLE, exit);
     stack_it = amxc_lstack_peek(&var_json->var_stack);
@@ -278,10 +278,10 @@ exit:
     return retval;
 }
 
-static int amxj_reader_start_array(void *ctx) {
+static int amxj_reader_start_array(void* ctx) {
     int retval = 0;
 
-    amxc_var_t *var = variant_json_parse(ctx, AMXC_VAR_ID_LIST);
+    amxc_var_t* var = variant_json_parse(ctx, AMXC_VAR_ID_LIST);
     when_null(var, exit);
 
     retval = 1;
@@ -290,12 +290,12 @@ exit:
     return retval;
 }
 
-static int variant_json_parse_end_array(void *ctx) {
+static int variant_json_parse_end_array(void* ctx) {
     int retval = 0;
-    variant_json_t *var_json = (variant_json_t *) ctx;
-    amxc_llist_it_t *stack_it = amxc_lstack_pop(&var_json->var_stack);
-    amxc_var_t *var = amxc_var_from_llist_it(stack_it);
-    amxc_var_t *var_top = NULL;
+    variant_json_t* var_json = (variant_json_t*) ctx;
+    amxc_llist_it_t* stack_it = amxc_lstack_pop(&var_json->var_stack);
+    amxc_var_t* var = amxc_var_from_llist_it(stack_it);
+    amxc_var_t* var_top = NULL;
 
     when_true(amxc_var_type_of(var) != AMXC_VAR_ID_LIST, exit);
     stack_it = amxc_lstack_peek(&var_json->var_stack);
@@ -332,14 +332,14 @@ static yajl_callbacks jayl_parse_cb = {
     variant_json_parse_end_array // end of an array ]
 };
 
-static int variant_json_convert_to_any(amxc_var_t * const dest,
-                                       const amxc_var_t * const src) {
+static int variant_json_convert_to_any(amxc_var_t* const dest,
+                                       const amxc_var_t* const src) {
     // src variant is a jstring_t
     // dest variant is something else
     int retval = -1;
-    const char *json_str = NULL;
+    const char* json_str = NULL;
     yajl_status status = yajl_status_ok;
-    variant_json_t *var_json = (variant_json_t *) src->data.data;
+    variant_json_t* var_json = (variant_json_t*) src->data.data;
 
     var_json->parse = yajl_alloc(&jayl_parse_cb, NULL, var_json);
     when_null(var_json->parse, exit);
@@ -356,7 +356,7 @@ static int variant_json_convert_to_any(amxc_var_t * const dest,
 
     json_str = amxc_string_get(&var_json->buffer, 0);
     status = yajl_parse(var_json->parse,
-                        (const unsigned char *) json_str,
+                        (const unsigned char*) json_str,
                         amxc_string_text_length(&var_json->buffer));
     when_true(status != yajl_status_ok, exit);
 
@@ -377,12 +377,12 @@ exit:
     return retval;
 }
 
-int variant_json_convert_to(amxc_var_t * const dest,
-                            const amxc_var_t * const src) {
+int variant_json_convert_to(amxc_var_t* const dest,
+                            const amxc_var_t* const src) {
     int retval = -1;
     if(amxc_var_type_of(dest) == AMXC_VAR_ID_JSON) {
-        variant_json_t *src_var_json = (variant_json_t *) src->data.data;
-        variant_json_t *dest_var_json = (variant_json_t *) dest->data.data;
+        variant_json_t* src_var_json = (variant_json_t*) src->data.data;
+        variant_json_t* dest_var_json = (variant_json_t*) dest->data.data;
         retval = amxc_string_set_at(&dest_var_json->buffer,
                                     0,
                                     amxc_string_get(&src_var_json->buffer, 0),
@@ -395,12 +395,12 @@ int variant_json_convert_to(amxc_var_t * const dest,
     return retval;
 }
 
-int amxj_reader_new(variant_json_t **reader) {
+int amxj_reader_new(variant_json_t** reader) {
     int retval = -1;
-    amxc_var_t *var = NULL;
+    amxc_var_t* var = NULL;
     when_null(reader, exit);
 
-    *reader = (variant_json_t *) calloc(1, sizeof(variant_json_t));
+    *reader = (variant_json_t*) calloc(1, sizeof(variant_json_t));
     when_null(*reader, exit);
     (*reader)->parse = yajl_alloc(&jayl_parse_cb, NULL, *reader);
     when_null((*reader)->parse, exit);
@@ -425,7 +425,7 @@ exit:
     return retval;
 }
 
-ssize_t amxj_read(variant_json_t * const reader, int fd) {
+ssize_t amxj_read(variant_json_t* const reader, int fd) {
     static unsigned char buffer[AMXJ_READ_BUFFER_SIZE];
     ssize_t length = -1;
     yajl_status status = yajl_status_ok;
@@ -458,16 +458,16 @@ exit:
     return length;
 }
 
-amxc_var_t *amxj_reader_result(variant_json_t * const reader) {
-    amxc_var_t *var = NULL;
+amxc_var_t* amxj_reader_result(variant_json_t* const reader) {
+    amxc_var_t* var = NULL;
 
-    amxc_llist_it_t *it = amxc_lqueue_remove(&reader->result_queue);
+    amxc_llist_it_t* it = amxc_lqueue_remove(&reader->result_queue);
     var = amxc_var_from_llist_it(it);
 
     return var;
 }
 
-void amxj_reader_delete(variant_json_t **reader) {
+void amxj_reader_delete(variant_json_t** reader) {
     when_null(reader, exit);
     when_null(*reader, exit);
 

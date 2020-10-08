@@ -71,20 +71,20 @@
 #include <variant_json_priv.h>
 #include <variant_json_assert.h>
 
-typedef int (*amxj_convert_fn_t) (variant_json_t * const dest_var_json,
-                                  const amxc_var_t * const src);
+typedef int (* amxj_convert_fn_t) (variant_json_t* const dest_var_json,
+                                   const amxc_var_t* const src);
 
-static int variant_json_convert_from_impl(variant_json_t * const dest_var_json,
-                                          const amxc_var_t * const src);
+static int variant_json_convert_from_impl(variant_json_t* const dest_var_json,
+                                          const amxc_var_t* const src);
 
-static void variant_json_print(void *ctx, const char *str, size_t len) {
-    variant_json_t *var_json = (variant_json_t *) ctx;
+static void variant_json_print(void* ctx, const char* str, size_t len) {
+    variant_json_t* var_json = (variant_json_t*) ctx;
 
     var_json->length += write(var_json->fd, str, len);
 }
 
-static int variant_json_from_null(variant_json_t * const dest_var_json,
-                                  VARIANT_JSON_UNUSED const amxc_var_t * const src) {
+static int variant_json_from_null(variant_json_t* const dest_var_json,
+                                  VARIANT_JSON_UNUSED const amxc_var_t* const src) {
     int retval = -1;
     when_true(yajl_gen_null(dest_var_json->gen) != yajl_gen_status_ok, exit);
     retval = 0;
@@ -93,12 +93,12 @@ exit:
     return retval;
 }
 
-static int variant_json_from_string(variant_json_t * const dest_var_json,
-                                    const amxc_var_t * const src) {
+static int variant_json_from_string(variant_json_t* const dest_var_json,
+                                    const amxc_var_t* const src) {
     int retval = -1;
     int length = strlen(src->data.s);
     when_true(yajl_gen_string(dest_var_json->gen,
-                              (unsigned char *) src->data.s, length) != yajl_gen_status_ok,
+                              (unsigned char*) src->data.s, length) != yajl_gen_status_ok,
               exit);
     retval = 0;
 
@@ -106,10 +106,10 @@ exit:
     return retval;
 }
 
-static int variant_json_from_number(variant_json_t * const dest_var_json,
-                                    const amxc_var_t * const src) {
+static int variant_json_from_number(variant_json_t* const dest_var_json,
+                                    const amxc_var_t* const src) {
     int retval = -1;
-    char *text = amxc_var_dyncast(cstring_t, src);
+    char* text = amxc_var_dyncast(cstring_t, src);
     int length = 0;
 
     when_null(text, exit);
@@ -126,8 +126,8 @@ exit:
     return retval;
 }
 
-static int variant_json_from_bool(variant_json_t * const dest_var_json,
-                                  const amxc_var_t * const src) {
+static int variant_json_from_bool(variant_json_t* const dest_var_json,
+                                  const amxc_var_t* const src) {
     int retval = -1;
     when_true(yajl_gen_bool(dest_var_json->gen,
                             src->data.b) != yajl_gen_status_ok,
@@ -138,15 +138,15 @@ exit:
     return retval;
 }
 
-static int variant_json_from_llist(variant_json_t * const dest_var_json,
-                                   const amxc_var_t * const src) {
+static int variant_json_from_llist(variant_json_t* const dest_var_json,
+                                   const amxc_var_t* const src) {
     int retval = -1;
-    const amxc_llist_t *list = &src->data.vl;
+    const amxc_llist_t* list = &src->data.vl;
 
     when_true(yajl_gen_array_open(dest_var_json->gen) != yajl_gen_status_ok,
               exit);
     amxc_llist_for_each(it, list) {
-        amxc_var_t *item = amxc_var_from_llist_it(it);
+        amxc_var_t* item = amxc_var_from_llist_it(it);
 
         when_failed(variant_json_convert_from_impl(dest_var_json, item), exit);
     }
@@ -159,19 +159,19 @@ exit:
     return retval;
 }
 
-static int variant_json_from_htable(variant_json_t * const dest_var_json,
-                                    const amxc_var_t * const src) {
+static int variant_json_from_htable(variant_json_t* const dest_var_json,
+                                    const amxc_var_t* const src) {
     int retval = -1;
-    const amxc_htable_t *htable = &src->data.vm;
+    const amxc_htable_t* htable = &src->data.vm;
 
     when_true(yajl_gen_map_open(dest_var_json->gen) != yajl_gen_status_ok,
               exit);
     amxc_htable_for_each(it, htable) {
-        const char *key = (const char *) amxc_htable_it_get_key(it);
-        amxc_var_t *item = amxc_var_from_htable_it(it);
+        const char* key = (const char*) amxc_htable_it_get_key(it);
+        amxc_var_t* item = amxc_var_from_htable_it(it);
         int length = strlen(key);
         when_true(yajl_gen_string(dest_var_json->gen,
-                                  (const unsigned char *) key, length) != yajl_gen_status_ok,
+                                  (const unsigned char*) key, length) != yajl_gen_status_ok,
                   exit);
 
         when_failed(variant_json_convert_from_impl(dest_var_json, item), exit);
@@ -185,14 +185,14 @@ exit:
     return retval;
 }
 
-static int variant_json_from_ts(variant_json_t * const dest_var_json,
-                                const amxc_var_t * const src) {
+static int variant_json_from_ts(variant_json_t* const dest_var_json,
+                                const amxc_var_t* const src) {
     int retval = -1;
     char ts_str[40];
     amxc_ts_format(&src->data.ts, ts_str, 40);
     int length = strlen(ts_str);
     when_true(yajl_gen_string(dest_var_json->gen,
-                              (unsigned char *) ts_str, length) != yajl_gen_status_ok,
+                              (unsigned char*) ts_str, length) != yajl_gen_status_ok,
               exit);
     retval = 0;
 
@@ -200,8 +200,8 @@ exit:
     return retval;
 }
 
-static int variant_json_convert_from_any(variant_json_t * const dest_var_json,
-                                         const amxc_var_t * const src) {
+static int variant_json_convert_from_any(variant_json_t* const dest_var_json,
+                                         const amxc_var_t* const src) {
     int retval = -1;
     amxc_var_t var;
     amxc_var_init(&var);
@@ -211,11 +211,11 @@ static int variant_json_convert_from_any(variant_json_t * const dest_var_json,
     return retval;
 }
 
-static int variant_json_convert_from_custom(variant_json_t * const dest_var_json,
-                                            const amxc_var_t * const src) {
+static int variant_json_convert_from_custom(variant_json_t* const dest_var_json,
+                                            const amxc_var_t* const src) {
     int retval = -1;
     amxc_var_t var;
-    amxc_var_type_t *src_type = amxc_var_get_type(src->type_id);
+    amxc_var_type_t* src_type = amxc_var_get_type(src->type_id);
     when_null(src_type, exit);
     when_null(src_type->convert_to, exit);
 
@@ -230,8 +230,8 @@ exit:
     return retval;
 }
 
-static int variant_json_convert_from_impl(variant_json_t * const dest_var_json,
-                                          const amxc_var_t * const src) {
+static int variant_json_convert_from_impl(variant_json_t* const dest_var_json,
+                                          const amxc_var_t* const src) {
     int retval = -1;
     uint32_t src_type = amxc_var_type_of(src);
 
@@ -271,12 +271,12 @@ static int variant_json_convert_from_impl(variant_json_t * const dest_var_json,
     return retval;
 }
 
-int variant_json_convert_from(amxc_var_t * const dest,
-                              const amxc_var_t * const src) {
+int variant_json_convert_from(amxc_var_t* const dest,
+                              const amxc_var_t* const src) {
     // destination variant is a jstring_t
     // source variant is something else
     int retval = -1;
-    variant_json_t *dest_var_json = (variant_json_t *) dest->data.data;
+    variant_json_t* dest_var_json = (variant_json_t*) dest->data.data;
 
     when_true(src->type_id >= AMXC_VAR_ID_CUSTOM_BASE, exit);
 
@@ -286,13 +286,13 @@ exit:
     return retval;
 }
 
-yajl_gen amxj_get_json_gen(const amxc_var_t * const jvar) {
+yajl_gen amxj_get_json_gen(const amxc_var_t* const jvar) {
     yajl_gen handle = NULL;
-    variant_json_t *json = NULL;
+    variant_json_t* json = NULL;
     when_null(jvar, exit);
     when_true(amxc_var_type_of(jvar) != AMXC_VAR_ID_JSON, exit);
     when_null(jvar->data.data, exit);
-    json = (variant_json_t *) jvar->data.data;
+    json = (variant_json_t*) jvar->data.data;
     when_null(json->gen, exit);
     handle = json->gen;
 
@@ -300,12 +300,12 @@ exit:
     return handle;
 }
 
-int amxj_writer_new(variant_json_t **writer, const amxc_var_t * const var) {
+int amxj_writer_new(variant_json_t** writer, const amxc_var_t* const var) {
     int retval = -1;
     when_null(writer, exit);
     when_null(var, exit);
 
-    *writer = (variant_json_t *) calloc(1, sizeof(variant_json_t));
+    *writer = (variant_json_t*) calloc(1, sizeof(variant_json_t));
     when_null(*writer, exit);
     (*writer)->gen = yajl_gen_alloc(NULL);
     when_null((*writer)->gen, exit);
@@ -332,7 +332,7 @@ exit:
     return retval;
 }
 
-ssize_t amxj_write(variant_json_t * const writer, int fd) {
+ssize_t amxj_write(variant_json_t* const writer, int fd) {
     ssize_t retval = 0;
     when_null(writer, exit);
 
@@ -346,7 +346,7 @@ exit:
     return retval;
 }
 
-void amxj_writer_delete(variant_json_t **writer) {
+void amxj_writer_delete(variant_json_t** writer) {
     when_null(writer, exit);
     when_null(*writer, exit);
 

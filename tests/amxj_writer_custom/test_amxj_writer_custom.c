@@ -94,9 +94,9 @@ typedef struct _contact_t {
     uint64_t age;
 } contact_t;
 
-static int variant_contact_init(amxc_var_t * const var) {
+static int variant_contact_init(amxc_var_t* const var) {
     int retval = -1;
-    contact_t *contact = calloc(1, sizeof(contact_t));
+    contact_t* contact = calloc(1, sizeof(contact_t));
     when_null(contact, exit);
 
     var->data.data = contact;
@@ -106,17 +106,17 @@ exit:
     return retval;
 }
 
-static void variant_contact_delete(amxc_var_t *var) {
-    contact_t *contact = (contact_t *) var->data.data;
+static void variant_contact_delete(amxc_var_t* var) {
+    contact_t* contact = (contact_t*) var->data.data;
     var->data.data = NULL;
     free(contact);
 }
 
-static int variant_contact_convert_to(amxc_var_t * const dest,
-                                      const amxc_var_t * const src) {
+static int variant_contact_convert_to(amxc_var_t* const dest,
+                                      const amxc_var_t* const src) {
     int retval = -1;
     yajl_gen generator = NULL;
-    contact_t *contact = src->data.data;
+    contact_t* contact = src->data.data;
 
     when_null(contact, exit);
     when_true(amxc_var_type_of(dest) != AMXC_VAR_ID_JSON, exit);
@@ -124,13 +124,13 @@ static int variant_contact_convert_to(amxc_var_t * const dest,
     when_null(generator, exit);
     when_true(yajl_gen_map_open(generator) != yajl_gen_status_ok, exit);
     when_true(yajl_gen_string(generator,
-                              (unsigned char *) "name",
+                              (unsigned char*) "name",
                               4) != yajl_gen_status_ok, exit);
     when_true(yajl_gen_string(generator,
-                              (unsigned char *) contact->name,
+                              (unsigned char*) contact->name,
                               strlen(contact->name)) != yajl_gen_status_ok, exit);
     when_true(yajl_gen_string(generator,
-                              (unsigned char *) "age",
+                              (unsigned char*) "age",
                               3) != yajl_gen_status_ok, exit);
     when_true(yajl_gen_integer(generator,
                                contact->age) != yajl_gen_status_ok, exit);
@@ -162,17 +162,17 @@ VARIANT_JSON_DESTRUCTOR static void variant_contact_unregister(void) {
     amxc_var_unregister_type(&variant_contact);
 }
 
-void test_amxj_convert_custom_to_json(UNUSED void **state) {
+void test_amxj_convert_custom_to_json(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t converted_var;
-    contact_t *contact = NULL;
-    const char *json_string = NULL;
+    contact_t* contact = NULL;
+    const char* json_string = NULL;
 
     amxc_var_init(&var);
     amxc_var_init(&converted_var);
 
     assert_int_equal(amxc_var_set_type(&var, AMXC_VAR_ID_CONTACT), 0);
-    contact = (contact_t *) var.data.data;
+    contact = (contact_t*) var.data.data;
     assert_ptr_not_equal(contact, NULL);
     strcpy(contact->name, "John");
     contact->age = 40;
@@ -189,15 +189,15 @@ void test_amxj_convert_custom_to_json(UNUSED void **state) {
     amxc_var_clean(&converted_var);
 }
 
-void test_amxj_writer_write_contact_variant(UNUSED void **state) {
-    variant_json_t *writer = NULL;
+void test_amxj_writer_write_contact_variant(UNUSED void** state) {
+    variant_json_t* writer = NULL;
     amxc_var_t var;
-    contact_t *contact = NULL;
+    contact_t* contact = NULL;
     int fd = open("test_writer_custom.json", O_WRONLY | O_CREAT, 0644);
 
     amxc_var_init(&var);
     assert_int_equal(amxc_var_set_type(&var, AMXC_VAR_ID_CONTACT), 0);
-    contact = (contact_t *) var.data.data;
+    contact = (contact_t*) var.data.data;
     assert_ptr_not_equal(contact, NULL);
     strcpy(contact->name, "John");
     contact->age = 40;

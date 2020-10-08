@@ -61,23 +61,23 @@
 #ifndef __TEST_VARIANT_JSON_H__
 #define __TEST_VARIANT_JSON_H__
 
-void test_variant_json_init(void **state);
-void test_variant_json_copy(void **state);
-void test_variant_json_from_null(void **state);
-void test_variant_json_from_string(void **state);
-void test_variant_json_from_number(void **state);
-void test_variant_json_from_bool(void **state);
-void test_variant_json_from_ts(void **state);
-void test_variant_json_from_llist(void **state);
-void test_variant_json_from_htable(void **state);
-void test_variant_json_from_jstring(void **state);
-void test_variant_json_set_get(void **state);
-void test_variant_json_convert_to_htable(void **state);
-void test_variant_json_convert_to_list(void **state);
-void test_variant_json_convert_to_null(void **state);
-void test_variant_json_convert_to_bool(void **state);
-void test_variant_json_convert_to_number(void **state);
-void test_variant_json_convert_to_double(void **state);
-void test_variant_json_convert_to_any(void **state);
+void test_variant_json_init(void** state);
+void test_variant_json_copy(void** state);
+void test_variant_json_from_null(void** state);
+void test_variant_json_from_string(void** state);
+void test_variant_json_from_number(void** state);
+void test_variant_json_from_bool(void** state);
+void test_variant_json_from_ts(void** state);
+void test_variant_json_from_llist(void** state);
+void test_variant_json_from_htable(void** state);
+void test_variant_json_from_jstring(void** state);
+void test_variant_json_set_get(void** state);
+void test_variant_json_convert_to_htable(void** state);
+void test_variant_json_convert_to_list(void** state);
+void test_variant_json_convert_to_null(void** state);
+void test_variant_json_convert_to_bool(void** state);
+void test_variant_json_convert_to_number(void** state);
+void test_variant_json_convert_to_double(void** state);
+void test_variant_json_convert_to_any(void** state);
 
 #endif // __TEST_VARIANT_JSON_H__

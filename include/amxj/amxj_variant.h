@@ -81,21 +81,21 @@ extern "C"
 
 typedef struct _variant_json_t variant_json_t;
 
-yajl_gen amxj_get_json_gen(const amxc_var_t * const jvar);
+yajl_gen amxj_get_json_gen(const amxc_var_t* const jvar);
 
-int amxj_reader_new(variant_json_t **reader);
-ssize_t amxj_read(variant_json_t * const reader, int fd);
-amxc_var_t *amxj_reader_result(variant_json_t * const reader);
-void amxj_reader_delete(variant_json_t **reader);
+int amxj_reader_new(variant_json_t** reader);
+ssize_t amxj_read(variant_json_t* const reader, int fd);
+amxc_var_t* amxj_reader_result(variant_json_t* const reader);
+void amxj_reader_delete(variant_json_t** reader);
 
-int amxj_writer_new(variant_json_t **writer, const amxc_var_t * const var);
-ssize_t amxj_write(variant_json_t * const writer, int fd);
-void amxj_writer_delete(variant_json_t **writer);
+int amxj_writer_new(variant_json_t** writer, const amxc_var_t* const var);
+ssize_t amxj_write(variant_json_t* const writer, int fd);
+void amxj_writer_delete(variant_json_t** writer);
 
-int amxj_jstring_to_var(amxc_var_t * const var, const char *jstring);
+int amxj_jstring_to_var(amxc_var_t* const var, const char* jstring);
 
-const char *amxc_var_get_const_jstring_t(const amxc_var_t * const var);
-int amxc_var_set_jstring_t(amxc_var_t * const var, const char * const val);
+const char* amxc_var_get_const_jstring_t(const amxc_var_t* const var);
+int amxc_var_set_jstring_t(amxc_var_t* const var, const char* const val);
 
 
 #ifdef __cplusplus

@@ -102,14 +102,14 @@ struct _variant_json_t {
     amxc_lqueue_t result_queue;
     int fd;
     ssize_t length;
-    const amxc_var_t *var;
+    const amxc_var_t* var;
 };
 
-int VARIANT_JSON_PRIVATE variant_json_convert_from(amxc_var_t * const dest,
-                                                   const amxc_var_t * const src);
+int VARIANT_JSON_PRIVATE variant_json_convert_from(amxc_var_t* const dest,
+                                                   const amxc_var_t* const src);
 
-int VARIANT_JSON_PRIVATE variant_json_convert_to(amxc_var_t * const dest,
-                                                 const amxc_var_t * const src);
+int VARIANT_JSON_PRIVATE variant_json_convert_to(amxc_var_t* const dest,
+                                                 const amxc_var_t* const src);
 
 #ifdef __cplusplus
 }

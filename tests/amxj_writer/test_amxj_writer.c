@@ -85,8 +85,8 @@
 
 #define UNUSED __attribute__((unused))
 
-void test_amxj_writer_new_delete(UNUSED void **state) {
-    variant_json_t *writer = NULL;
+void test_amxj_writer_new_delete(UNUSED void** state) {
+    variant_json_t* writer = NULL;
     amxc_var_t var;
 
     amxc_var_init(&var);
@@ -102,8 +102,8 @@ void test_amxj_writer_new_delete(UNUSED void **state) {
     amxc_var_clean(&var);
 }
 
-void test_amxj_writer_write_null_variant(UNUSED void **state) {
-    variant_json_t *writer = NULL;
+void test_amxj_writer_write_null_variant(UNUSED void** state) {
+    variant_json_t* writer = NULL;
     amxc_var_t var;
     int fd = open("test_writer.json", O_WRONLY | O_CREAT, 0644);
 
@@ -121,8 +121,8 @@ void test_amxj_writer_write_null_variant(UNUSED void **state) {
     amxc_var_clean(&var);
 }
 
-void test_amxj_writer_write_list_variant(UNUSED void **state) {
-    variant_json_t *writer = NULL;
+void test_amxj_writer_write_list_variant(UNUSED void** state) {
+    variant_json_t* writer = NULL;
     amxc_var_t var;
     amxc_var_t var2;
     int fd = open("test_writer2.json", O_WRONLY | O_CREAT, 0644);
@@ -145,8 +145,8 @@ void test_amxj_writer_write_list_variant(UNUSED void **state) {
     amxc_var_clean(&var2);
 }
 
-void test_amxj_writer_write_json_variant(UNUSED void **state) {
-    variant_json_t *writer = NULL;
+void test_amxj_writer_write_json_variant(UNUSED void** state) {
+    variant_json_t* writer = NULL;
     amxc_var_t var;
     int fd = open("test_writer3.json", O_WRONLY | O_CREAT, 0644);
 

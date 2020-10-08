@@ -85,8 +85,8 @@
 
 #define UNUSED __attribute__((unused))
 
-void test_amxj_reader_new_delete(UNUSED void **state) {
-    variant_json_t *reader = NULL;
+void test_amxj_reader_new_delete(UNUSED void** state) {
+    variant_json_t* reader = NULL;
 
     assert_int_equal(amxj_reader_new(&reader), 0);
     assert_ptr_not_equal(reader, NULL);
@@ -95,10 +95,10 @@ void test_amxj_reader_new_delete(UNUSED void **state) {
     assert_ptr_equal(reader, NULL);
 }
 
-void test_amxj_reader(UNUSED void **state) {
-    amxc_var_t *var = NULL;
-    const amxc_var_t *part = NULL;
-    variant_json_t *reader = NULL;
+void test_amxj_reader(UNUSED void** state) {
+    amxc_var_t* var = NULL;
+    const amxc_var_t* part = NULL;
+    variant_json_t* reader = NULL;
     int read_length = 0;
     int fd = open("test_valid.json", O_RDONLY);
 
@@ -137,9 +137,9 @@ void test_amxj_reader(UNUSED void **state) {
     amxc_var_delete(&var);
 }
 
-void test_amxj_reader_invalid(UNUSED void **state) {
-    amxc_var_t *var = NULL;
-    variant_json_t *reader = NULL;
+void test_amxj_reader_invalid(UNUSED void** state) {
+    amxc_var_t* var = NULL;
+    variant_json_t* reader = NULL;
     int read_length = 0;
     int fd = open("test_invalid.json", O_RDONLY);
 
@@ -165,9 +165,9 @@ void test_amxj_reader_invalid(UNUSED void **state) {
     amxc_var_delete(&var);
 }
 
-void test_amxj_reader_multiple(UNUSED void **state) {
-    amxc_var_t *var = NULL;
-    variant_json_t *reader = NULL;
+void test_amxj_reader_multiple(UNUSED void** state) {
+    amxc_var_t* var = NULL;
+    variant_json_t* reader = NULL;
     int read_length = 0;
     int fd = open("test_multiple.json", O_RDONLY);
 
