@@ -2,9 +2,10 @@ variables:
   UTEST_TEST_DIR: tests
   UTEST_TEST_CMD: "make run"
   UTEST_TEST_COV_CMD: "make coverage"
-  BUILD_DEPS: libamxc=0.7.0 libyajl-dev
+  BUILD_DEPS: libamxc=0.7.2 libyajl-dev
   BUILD_TARGET: libamxj
   PC_DOC_GEN: "off"
+  PC_BUILD_COMP_YOCTO: "off"
 
 include:
   # include default templates (needed by the default pipelines)
