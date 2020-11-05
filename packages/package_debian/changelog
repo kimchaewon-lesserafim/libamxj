@@ -1,3 +1,9 @@
+libamxj (0.2.2) unstable; urgency=medium
+
+  * requires the latest version of lib_yajl v2.1.0
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Tue, 27 Oct 2020 17:40:19 +0000
+
 libamxj (0.2.1) unstable; urgency=medium
 
   * Step up version of libamxc

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.2.2 - 2020-10-27(17:39:59 +0000)
+
+### Changes
+
+- requires the latest version of lib_yajl v2.1.0
+
 ## Release 0.2.1 - 2020-10-19(18:54:39 +0000)
 
 ### Changes
