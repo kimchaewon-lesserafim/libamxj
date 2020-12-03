@@ -127,6 +127,33 @@ void test_variant_json_copy(UNUSED void** state) {
     amxc_var_clean(&var_copy);
 }
 
+void test_variant_json_move(UNUSED void** state) {
+    amxc_var_t var;
+    amxc_var_t var_copy;
+    const char* json_string = NULL;
+
+    amxc_var_init(&var);
+    amxc_var_init(&var_copy);
+
+    amxc_var_set(cstring_t, &var, "Hello world");
+    assert_int_equal(amxc_var_type_of(&var), AMXC_VAR_ID_CSTRING);
+    assert_int_equal(amxc_var_convert(&var_copy, &var, AMXC_VAR_ID_JSON), 0);
+    assert_int_equal(amxc_var_type_of(&var_copy), AMXC_VAR_ID_JSON);
+    assert_string_equal(amxc_var_type_name_of(&var_copy), AMXC_VAR_NAME_JSON);
+
+    assert_int_equal(amxc_var_move(&var, &var_copy), 0);
+    assert_int_equal(amxc_var_type_of(&var), AMXC_VAR_ID_JSON);
+    assert_string_equal(amxc_var_type_name_of(&var), AMXC_VAR_NAME_JSON);
+    assert_true(amxc_var_is_null(&var_copy));
+
+    json_string = amxc_var_constcast(jstring_t, &var);
+    assert_ptr_not_equal(json_string, NULL);
+    assert_string_equal(json_string, "\"Hello world\"");
+
+    amxc_var_clean(&var);
+    amxc_var_clean(&var_copy);
+}
+
 void test_variant_json_from_null(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t src;

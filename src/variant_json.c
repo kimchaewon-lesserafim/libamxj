@@ -141,10 +141,18 @@ exit:
     return retval;
 }
 
+static int variant_json_move(amxc_var_t* const dest,
+                             amxc_var_t* const src) {
+    dest->data = src->data;
+    src->data.data = NULL;
+    return 0;
+}
+
 static amxc_var_type_t variant_json = {
     .init = variant_json_init,
     .del = variant_json_delete,
     .copy = variant_json_copy,
+    .move = variant_json_move,
     .convert_from = variant_json_convert_from,
     .convert_to = variant_json_convert_to,
     .compare = NULL,

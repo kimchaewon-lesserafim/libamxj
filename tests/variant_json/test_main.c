@@ -69,6 +69,7 @@ int main(void) {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test(test_variant_json_init),
         cmocka_unit_test(test_variant_json_copy),
+        cmocka_unit_test(test_variant_json_move),
         cmocka_unit_test(test_variant_json_from_null),
         cmocka_unit_test(test_variant_json_from_string),
         cmocka_unit_test(test_variant_json_from_number),

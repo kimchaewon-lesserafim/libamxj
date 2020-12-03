@@ -1,3 +1,28 @@
+libamxj (0.3.1) unstable; urgency=medium
+
+  * Updates makefiles
+
+ -- Peter De Herdt <peter.deherdt@softathome.com>  Mon, 30 Nov 2020 15:08:21 +0000
+
+libamxj (0.3.0) unstable; urgency=medium
+
+  * Adds variant move function to json variant
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Sun, 29 Nov 2020 15:32:15 +0000
+
+libamxj (0.2.4) unstable; urgency=medium
+
+  * Update readme
+  * Fix debian package dependencies
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Wed, 25 Nov 2020 18:59:07 +0000
+
+libamxj (0.2.3) unstable; urgency=medium
+
+  * Gitlab CI/CD yml file, extend CI pipeline
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Mon, 16 Nov 2020 12:30:11 +0000
+
 libamxj (0.2.2) unstable; urgency=medium
 
   * requires the latest version of lib_yajl v2.1.0

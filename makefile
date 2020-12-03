@@ -15,8 +15,8 @@ TARGET_A = $(OBJDIR)/$(TARGET)-$(VERSION).a
 SRCDIR = ./src
 INCDIR_PUB = ./include
 INCDIR_PRIV = ./include_priv
-INCDIRS = $(INCDIR_PUB) $(INCDIR_PRIV) $(if $(STAGINGDIR), $(STAGINGDIR)/include)
-LIBDIR = $(if $(STAGINGDIR), -L$(STAGINGDIR)/lib)
+INCDIRS = $(INCDIR_PUB) $(INCDIR_PRIV) $(if $(STAGINGDIR), $(STAGINGDIR)/include) $(if $(STAGINGDIR), $(STAGINGDIR)/usr/include)
+LIBDIR = $(if $(STAGINGDIR), -L$(STAGINGDIR)/lib) $(if $(STAGINGDIR), -L$(STAGINGDIR)/usr/lib)
 
 # files
 HEADERS = $(wildcard $(INCDIR_PUB)/$(TARGET_NAME)/*.h)
@@ -28,7 +28,7 @@ OBJECTS += $(addprefix $(OBJDIR)/,$(notdir $(VARIANTS:.c=.o)))
 # compilation and linking flags
 CFLAGS += -Werror -Wall -Wextra \
           -Wformat=2 -Wshadow \
-          -Wwrite-strings -Wredundant-decls -Wmissing-include-dirs \
+          -Wwrite-strings -Wredundant-decls \
 		  -Wpedantic -Wmissing-declarations \
           -fPIC -g3 $(addprefix -I ,$(INCDIRS))
 
@@ -102,10 +102,6 @@ install: $(TARGET_SO) $(TARGET_A) $(HEADERS)
 test: 
 	make -C tests
 	make -C tests coverage
-
-doc: libamxc.doxy
-	mkdir -p ./output/doc
-	VERSION=$(VERSION) doxygen $<
 
 clean:
 	rm -rf ./output/ $(TARGET)-*.* $(TARGET)_*.*

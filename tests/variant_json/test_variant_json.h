@@ -63,6 +63,7 @@
 
 void test_variant_json_init(void** state);
 void test_variant_json_copy(void** state);
+void test_variant_json_move(void** state);
 void test_variant_json_from_null(void** state);
 void test_variant_json_from_string(void** state);
 void test_variant_json_from_number(void** state);

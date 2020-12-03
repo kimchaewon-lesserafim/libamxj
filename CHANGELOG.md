@@ -8,6 +8,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.3.1 - 2020-11-30(15:08:12 +0000)
+
+### Changes
+
+- Updates makefiles
+
+## Release 0.3.0 - 2020-11-29(15:31:47 +0000)
+
+### Changes
+
+- Adds variant move function to json variant
+
+## Release 0.2.4 - 2020-11-25(18:59:03 +0000)
+
+### Changes
+
+- Update readme
+
+### Fixes
+
+- Fix debian package dependencies
+
+## Release 0.2.3 - 2020-11-16(12:30:06 +0000)
+
+### Changes
+
+- Gitlab CI/CD yml file, extend CI pipeline
+
 ## Release 0.2.2 - 2020-10-27(17:39:59 +0000)
 
 ### Changes
