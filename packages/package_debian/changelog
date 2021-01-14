@@ -1,3 +1,9 @@
+libamxj (0.3.2) unstable; urgency=medium
+
+  * Step up version of libamxc
+
+ -- Peter De Herdt <peter.deherdt@softathome.com>  Mon, 04 Jan 2021 11:06:17 +0000
+
 libamxj (0.3.1) unstable; urgency=medium
 
   * Updates makefiles
