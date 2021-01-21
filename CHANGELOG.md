@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.3.3 - 2021-01-18(14:40:27 +0000)
+
+### New
+
+- Auto generate makefiles using build agnostic file (baf).
+
+### Fixes
+
+- Only include objects in static library
+
 ## Release 0.3.2 - 2021-01-04(11:06:11 +0000)
 
 ### Changes

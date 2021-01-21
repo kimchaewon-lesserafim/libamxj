@@ -635,3 +635,17 @@ void test_variant_json_convert_to_any(UNUSED void** state) {
     amxc_var_clean(&var);
     amxc_var_clean(&converted_var);
 }
+
+void test_variant_json_cast(UNUSED void** state) {
+    amxc_var_t var;
+
+    amxc_var_init(&var);
+
+    amxc_var_set_type(&var, AMXC_VAR_ID_HTABLE);
+    assert_non_null(amxc_var_add_key(uint32_t, &var, "number", 5));
+
+    assert_int_equal(amxc_var_cast(&var, AMXC_VAR_ID_JSON), 0);
+    assert_int_equal(amxc_var_type_of(&var), AMXC_VAR_ID_JSON);
+
+    amxc_var_clean(&var);
+}

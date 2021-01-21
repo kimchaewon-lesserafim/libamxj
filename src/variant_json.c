@@ -143,7 +143,8 @@ exit:
 
 static int variant_json_move(amxc_var_t* const dest,
                              amxc_var_t* const src) {
-    dest->data = src->data;
+    variant_json_delete(dest);
+    dest->data.data = src->data.data;
     src->data.data = NULL;
     return 0;
 }

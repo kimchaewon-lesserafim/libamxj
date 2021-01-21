@@ -4,8 +4,8 @@ SRCDIR = $(realpath ../../src)
 OBJDIR = $(realpath ../../output/$(MACHINE)/coverage)
 INCDIR = $(realpath ../../include ../../include_priv)
 
-HEADERS = $(wildcard $(INCDIR)/$(TARGET)/*.h)
-SOURCES = $(wildcard $(SRCDIR)/variant_*.c)
+HEADERS = $(wildcard $(INCDIR)/amxj/*.h)
+SOURCES = $(wildcard $(SRCDIR)/variant_*.c) 
 
 CFLAGS += -Werror -Wall -Wextra \
           --std=gnu99 -g3 -Wmissing-declarations \

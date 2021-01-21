@@ -86,6 +86,7 @@ int main(void) {
         cmocka_unit_test(test_variant_json_convert_to_number),
         cmocka_unit_test(test_variant_json_convert_to_double),
         cmocka_unit_test(test_variant_json_convert_to_any),
+        cmocka_unit_test(test_variant_json_cast),
     };
     return cmocka_run_group_tests(tests, NULL, NULL);
 }

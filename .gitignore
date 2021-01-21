@@ -2,7 +2,7 @@
 **/run_test
 libamxj-*.*
 libamxj_*.*
-tests/**/*.json
+test/**/*.json
 examples/oci/oci_reader
 examples/oci/oci_reader.d
 examples/oci/oci_reader.o
