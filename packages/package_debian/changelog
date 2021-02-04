@@ -1,3 +1,9 @@
+libamxj (0.3.4) unstable; urgency=medium
+
+  * Update version of libamxc for CI/CD pipeline
+
+ -- Peter De Herdt <peter.deherdt@softathome.com>  Thu, 28 Jan 2021 08:36:09 +0000
+
 libamxj (0.3.3) unstable; urgency=medium
 
   * Auto generate makefiles using build agnostic file (baf).
