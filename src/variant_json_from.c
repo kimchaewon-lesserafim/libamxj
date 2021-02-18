@@ -96,10 +96,16 @@ exit:
 static int variant_json_from_string(variant_json_t* const dest_var_json,
                                     const amxc_var_t* const src) {
     int retval = -1;
-    int length = strlen(src->data.s);
-    when_true(yajl_gen_string(dest_var_json->gen,
-                              (unsigned char*) src->data.s, length) != yajl_gen_status_ok,
-              exit);
+    if(src->data.s != NULL) {
+        int length = strlen(src->data.s);
+        when_true(yajl_gen_string(dest_var_json->gen,
+                                  (unsigned char*) src->data.s, length) != yajl_gen_status_ok,
+                  exit);
+    } else {
+        when_true(yajl_gen_string(dest_var_json->gen,
+                                  (unsigned const char*) "", 0) != yajl_gen_status_ok,
+                  exit);
+    }
     retval = 0;
 
 exit:

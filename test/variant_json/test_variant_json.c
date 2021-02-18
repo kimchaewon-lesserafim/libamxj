@@ -649,3 +649,19 @@ void test_variant_json_cast(UNUSED void** state) {
 
     amxc_var_clean(&var);
 }
+
+void test_variant_json_from_null_string(UNUSED void** state) {
+    amxc_var_t var;
+    amxc_var_t src;
+
+    amxc_var_init(&var);
+    amxc_var_init(&src);
+
+    assert_int_equal(amxc_var_set_type(&src, AMXC_VAR_ID_CSTRING), 0);
+    assert_null(src.data.s);
+    assert_int_equal(amxc_var_convert(&var, &src, AMXC_VAR_ID_JSON), 0);
+    assert_int_equal(amxc_var_type_of(&var), AMXC_VAR_ID_JSON);
+
+    amxc_var_clean(&var);
+    amxc_var_clean(&src);
+}

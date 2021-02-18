@@ -1,3 +1,10 @@
+libamxj (0.3.5) unstable; urgency=medium
+
+  * Step-up version of libamxc for CI
+  * Converting a string variant with a NULL pointer as data to a variant of type json gives a segmentation fault
+
+ -- Peter De Herdt <peter.deherdt@softathome.com>  Sun, 14 Feb 2021 07:51:51 +0000
+
 libamxj (0.3.4) unstable; urgency=medium
 
   * Update version of libamxc for CI/CD pipeline

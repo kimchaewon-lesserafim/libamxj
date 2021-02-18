@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.3.5 - 2021-02-14(07:51:47 +0000)
+
+### Changes
+
+- Step-up version of libamxc for CI
+
+### Fixes
+
+- Converting a string variant with a NULL pointer as data to a variant of type json gives a segmentation fault
+
 ## Release 0.3.4 - 2021-01-28(08:36:01 +0000)
 
 ### Changes
