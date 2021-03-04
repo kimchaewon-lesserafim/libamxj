@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.3.6 - 2021-02-25(12:51:03 +0000)
+
+### Changes
+
+- Issue: ST-509 Migrate to new licenses format (baf)
+
 ## Release 0.3.5 - 2021-02-14(07:51:47 +0000)
 
 ### Changes
