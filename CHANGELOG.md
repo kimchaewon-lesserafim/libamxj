@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.3.7 - 2021-03-10(10:34:06 +0000)
+
+### Changes
+
+- Step-up version of libamxc for CI
+- Adding new cross compilation builds requires packages of dependencies on artifactory
+
 ## Release 0.3.6 - 2021-02-25(12:51:03 +0000)
 
 ### Changes
