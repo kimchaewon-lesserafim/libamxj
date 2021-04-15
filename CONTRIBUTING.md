@@ -40,7 +40,7 @@ git clone git@gitlab.com:<USER>/libamxj.git
 Add `upstream` as a remote called `upstream`:
 
 ```bash
-git remote add upstream git@gitlab.com/soft.at.home:ambiorix/libraries/libamxj.git
+git remote add upstream git@gitlab.com:soft.at.home/ambiorix/libraries/libamxj.git
 ```
 
 ## For Each Contribution

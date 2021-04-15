@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.3.10 - 2021-04-08(20:05:26 +0000)
+
+### Changes
+
+
+
 ## Release 0.3.8 - 2021-03-24(10:50:35 +0000)
 
 ### Changes
@@ -25,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
-- Issue: ST-509 Migrate to new licenses format (baf)
+
 
 ## Release 0.3.5 - 2021-02-14(07:51:47 +0000)
 
@@ -47,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New
 
-- Auto generate makefiles using build agnostic file (baf).
+
 
 ### Fixes
 
@@ -172,7 +178,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New
 
-- Copybara file
+
 - Adds support for new variant types
 
 ### Changes
