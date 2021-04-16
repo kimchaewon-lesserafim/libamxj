@@ -1,3 +1,14 @@
+libamxj (0.3.12) unstable; urgency=medium
+
+  *  remove fakeroot dependency on host to build WRT image 
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Thu, 15 Apr 2021 19:49:00 +0000
+
+libamxj (0.3.11) unstable; urgency=medium
+
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Thu, 15 Apr 2021 19:46:22 +0000
+
 libamxj (0.3.10) unstable; urgency=medium
 
 

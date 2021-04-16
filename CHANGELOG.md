@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release 0.3.12 - 2021-04-15(19:49:00 +0000)
+
+### Changes
+
+-  remove fakeroot dependency on host to build WRT image 
+
+## Release 0.3.11 - 2021-04-15(19:46:22 +0000)
+
 ## Release 0.3.10 - 2021-04-08(20:05:26 +0000)
 
 ### Changes
