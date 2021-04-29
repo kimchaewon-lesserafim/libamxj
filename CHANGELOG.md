@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.14 - 2021-04-23(18:18:49 +0000)
+
+### Changes
+
+- Update dependencies in .gitlab-ci.yml
+
+## Release 0.3.13 - 2021-04-18(14:57:37 +0000)
+
+### Fixes
+
+- Debian package does not depend on libyajl 
+
 ## Release 0.3.12 - 2021-04-15(19:49:00 +0000)
 
 ### Changes
