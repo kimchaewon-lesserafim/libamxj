@@ -83,8 +83,7 @@
 
 #include "test_variant_json.h"
 
-#define UNUSED __attribute__((unused))
-
+#include <amxc/amxc_macros.h>
 void test_variant_json_init(UNUSED void** state) {
     amxc_var_t var;
     const char* json_string = NULL;

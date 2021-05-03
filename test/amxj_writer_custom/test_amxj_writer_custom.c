@@ -80,12 +80,10 @@
 
 #include <amxj/amxj_variant.h>
 #include <variant_json_priv.h>
-#include <variant_json_assert.h>
 
 #include "test_amxj_writer_custom.h"
 
-#define UNUSED __attribute__((unused))
-
+#include <amxc/amxc_macros.h>
 #define AMXC_VAR_NAME_CONTACT "contact_t"
 #define AMXC_VAR_ID_CONTACT amxc_var_get_type_id_from_name(AMXC_VAR_NAME_CONTACT)
 
@@ -154,11 +152,11 @@ static amxc_var_type_t variant_contact = {
     .name = AMXC_VAR_NAME_CONTACT
 };
 
-VARIANT_JSON_CONSTRUCTOR static void variant_contact_register(void) {
+CONSTRUCTOR static void variant_contact_register(void) {
     amxc_var_register_type(&variant_contact);
 }
 
-VARIANT_JSON_DESTRUCTOR static void variant_contact_unregister(void) {
+DESTRUCTOR static void variant_contact_unregister(void) {
     amxc_var_unregister_type(&variant_contact);
 }
 

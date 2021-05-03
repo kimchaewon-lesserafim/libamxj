@@ -68,8 +68,7 @@
 #include <amxc/amxc_string.h>
 
 #include <amxj/amxj_variant.h>
-#include <variant_json_priv.h>
-#include <variant_json_assert.h>
+#include "variant_json_priv.h"
 
 static void variant_json_yajl_print(void* ctx, const char* str, size_t len) {
     variant_json_t* var_json = (variant_json_t*) ctx;
@@ -166,11 +165,11 @@ static amxc_var_type_t variant_json = {
     .name = AMXC_VAR_NAME_JSON
 };
 
-VARIANT_JSON_CONSTRUCTOR static void variant_json_register(void) {
+CONSTRUCTOR static void variant_json_register(void) {
     amxc_var_register_type(&variant_json);
 }
 
-VARIANT_JSON_DESTRUCTOR static void variant_json_unregister(void) {
+DESTRUCTOR static void variant_json_unregister(void) {
     amxc_var_unregister_type(&variant_json);
 }
 

@@ -63,26 +63,13 @@
 #include <yajl/yajl_parse.h>
 #include <yajl/yajl_gen.h>
 
+#include <amxc/amxc_macros.h>
 #include <amxc/amxc_lstack.h>
 #include <amxc/amxc_lqueue.h>
 
 #ifdef __cplusplus
 extern "C"
 {
-#endif
-
-// doxygen has problems with these attributes
-#if !defined(USE_DOXYGEN)
-#define VARIANT_JSON_PRIVATE __attribute__ ((visibility("hidden")))
-#define VARIANT_JSON_CONSTRUCTOR __attribute__((constructor))
-#define VARIANT_JSON_DESTRUCTOR __attribute__((destructor))
-#define VARIANT_JSON_UNUSED __attribute__((unused))
-#define VARIANT_JSON_WARN_UNUSED_RETURN __attribute__ ((warn_unused_result))
-#else
-#define VARIANT_JSON_PRIVATE
-#define VARIANT_JSON_CONSTRUCTOR
-#define VARIANT_JSON_DESTRUCTOR
-#define VARIANT_JSON_UNUSED
 #endif
 
 typedef enum _amxj_reader_state_t {
@@ -105,11 +92,11 @@ struct _variant_json_t {
     const amxc_var_t* var;
 };
 
-int VARIANT_JSON_PRIVATE variant_json_convert_from(amxc_var_t* const dest,
-                                                   const amxc_var_t* const src);
+int PRIVATE variant_json_convert_from(amxc_var_t* const dest,
+                                      const amxc_var_t* const src);
 
-int VARIANT_JSON_PRIVATE variant_json_convert_to(amxc_var_t* const dest,
-                                                 const amxc_var_t* const src);
+int PRIVATE variant_json_convert_to(amxc_var_t* const dest,
+                                    const amxc_var_t* const src);
 
 #ifdef __cplusplus
 }

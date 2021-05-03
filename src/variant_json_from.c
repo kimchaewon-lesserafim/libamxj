@@ -68,8 +68,7 @@
 #include <amxc/amxc_string.h>
 
 #include <amxj/amxj_variant.h>
-#include <variant_json_priv.h>
-#include <variant_json_assert.h>
+#include "variant_json_priv.h"
 
 typedef int (* amxj_convert_fn_t) (variant_json_t* const dest_var_json,
                                    const amxc_var_t* const src);
@@ -84,7 +83,7 @@ static void variant_json_print(void* ctx, const char* str, size_t len) {
 }
 
 static int variant_json_from_null(variant_json_t* const dest_var_json,
-                                  VARIANT_JSON_UNUSED const amxc_var_t* const src) {
+                                  UNUSED const amxc_var_t* const src) {
     int retval = -1;
     when_true(yajl_gen_null(dest_var_json->gen) != yajl_gen_status_ok, exit);
     retval = 0;

@@ -69,8 +69,7 @@
 #include <amxc/amxc_string.h>
 
 #include <amxj/amxj_variant.h>
-#include <variant_json_priv.h>
-#include <variant_json_assert.h>
+#include "variant_json_priv.h"
 
 #define AMXJ_READ_BUFFER_SIZE 8192
 

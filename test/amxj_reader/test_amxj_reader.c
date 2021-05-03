@@ -83,8 +83,7 @@
 
 #include "test_amxj_reader.h"
 
-#define UNUSED __attribute__((unused))
-
+#include <amxc/amxc_macros.h>
 void test_amxj_reader_new_delete(UNUSED void** state) {
     variant_json_t* reader = NULL;
 
