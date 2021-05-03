@@ -23,7 +23,7 @@ libamxj (0.3.11) unstable; urgency=medium
 
 libamxj (0.3.10) unstable; urgency=medium
 
-
+  * Move copybara to baf
 
  -- Peter DEHERDT <peter.deherdt@softathome.com>  Thu, 08 Apr 2021 20:05:26 +0000
 
@@ -42,7 +42,7 @@ libamxj (0.3.7) unstable; urgency=medium
 
 libamxj (0.3.6) unstable; urgency=medium
 
-
+  * Migrate to new licenses format (baf)
 
  -- Peter DEHERDT <peter.deherdt@softathome.com>  Thu, 25 Feb 2021 12:51:10 +0000
 
@@ -61,7 +61,7 @@ libamxj (0.3.4) unstable; urgency=medium
 
 libamxj (0.3.3) unstable; urgency=medium
 
-
+  * Auto generate makefiles using build agnostic file (baf).
   * Only include objects in static library
 
  -- Peter De Herdt <peter.deherdt@softathome.com>  Mon, 18 Jan 2021 14:40:37 +0000
@@ -174,7 +174,7 @@ libamxj (0.1.2) unstable; urgency=medium
 
 libamxj (0.1.1) unstable; urgency=medium
 
-
+  * Copybara file
   * Adds support for new variant types
   * Build libraries in target specific output directory
 
