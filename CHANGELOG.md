@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.15 - 2021-05-04(07:04:04 +0000)
+
+### Changes
+
+- Use common macros from libamxc
+
+### Other
+
+- Enable auto opensourcing
+
 ## Release v0.3.14 - 2021-04-23(18:18:49 +0000)
 
 ### Changes

@@ -1,3 +1,10 @@
+libamxj (0.3.15) unstable; urgency=medium
+
+  * Use common macros from libamxc
+  * Enable auto opensourcing
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Tue, 04 May 2021 07:04:05 +0000
+
 libamxj (0.3.14) unstable; urgency=medium
 
   * Update dependencies in .gitlab-ci.yml
