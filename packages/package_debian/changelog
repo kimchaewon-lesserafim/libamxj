@@ -1,3 +1,9 @@
+libamxj (0.3.16) unstable; urgency=medium
+
+  * libyajl development header should be installed with debian package
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Sun, 09 May 2021 19:40:11 +0000
+
 libamxj (0.3.15) unstable; urgency=medium
 
   * Use common macros from libamxc

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.16 - 2021-05-09(19:40:10 +0000)
+
+### Fixes
+
+- libyajl development header should be installed with debian package
+
 ## Release v0.3.15 - 2021-05-04(07:04:04 +0000)
 
 ### Changes
