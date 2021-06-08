@@ -1,3 +1,10 @@
+libamxj (0.3.17) unstable; urgency=medium
+
+  * [tr181 plugins][makefile] Dangerous clean target for all tr181 components
+  * Update dependencies in .gitlab-ci.yml
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Tue, 08 Jun 2021 08:04:25 +0000
+
 libamxj (0.3.16) unstable; urgency=medium
 
   * libyajl development header should be installed with debian package
