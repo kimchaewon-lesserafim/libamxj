@@ -1,3 +1,9 @@
+libamxj (0.3.20) unstable; urgency=medium
+
+  * Update dependencies in .gitlab-ci.yml
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Fri, 02 Jul 2021 18:17:47 +0000
+
 libamxj (0.3.19) unstable; urgency=medium
 
   * Update dependencies in .gitlab-ci.yml
