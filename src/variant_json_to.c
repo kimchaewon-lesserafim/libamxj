@@ -434,8 +434,9 @@ ssize_t amxj_read(variant_json_t* const reader, int fd) {
               (reader->parse_state == amxj_reader_fail), exit);
 
     errno = 0;
-    length = read(fd, buffer, AMXJ_READ_BUFFER_SIZE);
+    length = read(fd, buffer, AMXJ_READ_BUFFER_SIZE - 1);
     when_true(length < 0 && errno != EWOULDBLOCK, exit);
+    buffer[length] = 0;
 
     if(errno == EWOULDBLOCK) {
         length = 0;
@@ -447,6 +448,8 @@ ssize_t amxj_read(variant_json_t* const reader, int fd) {
 
     if(status != yajl_status_ok) {
         length = -1;
+        yajl_free(reader->parse);
+        reader->parse = yajl_alloc(&jayl_parse_cb, NULL, reader);
         goto exit;
     }
 
@@ -461,7 +464,11 @@ amxc_var_t* amxj_reader_result(variant_json_t* const reader) {
     amxc_var_t* var = NULL;
 
     amxc_llist_it_t* it = amxc_lqueue_remove(&reader->result_queue);
-    var = amxc_var_from_llist_it(it);
+    if(it != NULL) {
+        var = amxc_var_from_llist_it(it);
+    }
+
+    reader->parse_state = amxj_reader_start;
 
     return var;
 }
