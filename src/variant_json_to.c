@@ -61,6 +61,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
+#include <stdio.h>
 
 #include <yajl/yajl_gen.h>
 #include <yajl/yajl_parse.h>
@@ -447,9 +448,11 @@ ssize_t amxj_read(variant_json_t* const reader, int fd) {
     }
 
     if(status != yajl_status_ok) {
+        memset(buffer, 0, AMXJ_READ_BUFFER_SIZE);
         length = -1;
         yajl_free(reader->parse);
         reader->parse = yajl_alloc(&jayl_parse_cb, NULL, reader);
+        yajl_config(reader->parse, yajl_allow_multiple_values, 1);
         goto exit;
     }
 
