@@ -457,9 +457,6 @@ ssize_t amxj_read(variant_json_t* const reader, int fd) {
     }
 
 exit:
-    if(length < 0) {
-        reader->parse_state = amxj_reader_fail;
-    }
     return length;
 }
 
@@ -471,9 +468,11 @@ amxc_var_t* amxj_reader_result(variant_json_t* const reader) {
         var = amxc_var_from_llist_it(it);
     }
 
-    reader->parse_state = amxj_reader_start;
-
     return var;
+}
+
+amxj_reader_state_t amxj_reader_get_state(const variant_json_t* const reader) {
+    return reader == NULL ? amxj_reader_done : reader->parse_state;
 }
 
 void amxj_reader_delete(variant_json_t** reader) {

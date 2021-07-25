@@ -76,6 +76,14 @@ extern "C"
 #error "Missing include <amxc/amxc_variant_type.h>"
 #endif
 
+typedef enum _amxj_reader_state_t {
+    amxj_reader_start = 0,
+    amxj_reader_start_verify,
+    amxj_reader_parsing,
+    amxj_reader_done,
+    amxj_reader_fail
+} amxj_reader_state_t;
+
 #define AMXC_VAR_NAME_JSON "jstring_t"
 #define AMXC_VAR_ID_JSON amxc_var_get_type_id_from_name(AMXC_VAR_NAME_JSON)
 
@@ -86,6 +94,7 @@ yajl_gen amxj_get_json_gen(const amxc_var_t* const jvar);
 int amxj_reader_new(variant_json_t** reader);
 ssize_t amxj_read(variant_json_t* const reader, int fd);
 amxc_var_t* amxj_reader_result(variant_json_t* const reader);
+amxj_reader_state_t amxj_reader_get_state(const variant_json_t* const reader);
 void amxj_reader_delete(variant_json_t** reader);
 
 int amxj_writer_new(variant_json_t** writer, const amxc_var_t* const var);

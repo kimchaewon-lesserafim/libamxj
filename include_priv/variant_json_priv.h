@@ -72,14 +72,6 @@ extern "C"
 {
 #endif
 
-typedef enum _amxj_reader_state_t {
-    amxj_reader_start = 0,
-    amxj_reader_start_verify,
-    amxj_reader_parsing,
-    amxj_reader_done,
-    amxj_reader_fail
-} amxj_reader_state_t;
-
 struct _variant_json_t {
     amxc_string_t buffer;
     yajl_gen gen;
