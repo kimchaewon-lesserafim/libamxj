@@ -8,13 +8,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
-## Release v0.3.22 - 2021-07-25(17:23:57 +0000)
-
-### Fixes
-
-- Fixes streamed reading from fd
-- Fixes streaming parsing of json string
-
 ## Release v0.3.21 - 2021-07-09(07:27:52 +0000)
 
 ### Changes
