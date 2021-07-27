@@ -1,3 +1,8 @@
+libamxj (0.3.23) unstable; urgency=medium
+
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Tue, 27 Jul 2021 06:37:31 +0000
+
 libamxj (0.3.22) unstable; urgency=medium
 
   * Fixes streamed reading from fd
