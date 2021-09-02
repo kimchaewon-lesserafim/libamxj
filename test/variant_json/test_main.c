@@ -89,5 +89,5 @@ int main(void) {
         cmocka_unit_test(test_variant_json_cast),
         cmocka_unit_test(test_variant_json_from_null_string),
     };
-    return cmocka_run_group_tests(tests, NULL, NULL);
+    return cmocka_run_group_tests_name("amxj-variant-json", tests, NULL, NULL);
 }

@@ -70,5 +70,5 @@ int main(void) {
         cmocka_unit_test(test_amxj_convert_custom_to_json),
         cmocka_unit_test(test_amxj_writer_write_contact_variant),
     };
-    return cmocka_run_group_tests(tests, NULL, NULL);
+    return cmocka_run_group_tests_name("amxj-writer-custom", tests, NULL, NULL);
 }

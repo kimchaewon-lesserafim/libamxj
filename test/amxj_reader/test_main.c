@@ -72,5 +72,5 @@ int main(void) {
         cmocka_unit_test(test_amxj_reader_invalid),
         cmocka_unit_test(test_amxj_reader_multiple),
     };
-    return cmocka_run_group_tests(tests, NULL, NULL);
+    return cmocka_run_group_tests_name("amxj-reader", tests, NULL, NULL);
 }
