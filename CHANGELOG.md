@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.25 - 2021-09-04(10:00:24 +0000)
+
+### Changes
+
+- Update dependencies in .gitlab-ci.yml
+
+### Other
+
+- Generate junit xml files with unit-tests
+- Issue: ambiorix/libraries/libamxj#13 Generate junit xml files with unit-tests
+
 ## Release v0.3.24 - 2021-08-23(09:55:40 +0000)
 
 ### Changes
