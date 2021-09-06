@@ -2,7 +2,6 @@ libamxj (0.3.25) unstable; urgency=medium
 
   * Update dependencies in .gitlab-ci.yml
   * Generate junit xml files with unit-tests
-  * Issue: ambiorix/libraries/libamxj#13 Generate junit xml files with unit-tests
 
  -- Peter DEHERDT <peter.deherdt@softathome.com>  Sat, 04 Sep 2021 10:00:24 +0000
 
