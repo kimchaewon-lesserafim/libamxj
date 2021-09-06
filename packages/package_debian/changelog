@@ -1,4 +1,4 @@
-libamxj (.3.25) unstable; urgency=medium
+libamxj (0.3.25) unstable; urgency=medium
 
   * Update dependencies in .gitlab-ci.yml
   * Generate junit xml files with unit-tests
