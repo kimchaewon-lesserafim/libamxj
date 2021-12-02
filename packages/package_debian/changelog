@@ -1,3 +1,9 @@
+libamxj (0.3.35) unstable; urgency=medium
+
+  * Potential memory leak in variant_json_init
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Thu, 02 Dec 2021 09:24:26 +0000
+
 libamxj (0.3.34) unstable; urgency=medium
 
   * Update dependencies in .gitlab-ci.yml

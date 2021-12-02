@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.35 - 2021-12-02(09:24:26 +0000)
+
+### Fixes
+
+- Potential memory leak in variant_json_init
+
 ## Release v0.3.34 - 2021-11-10(12:08:36 +0000)
 
 ### Changes
