@@ -99,6 +99,9 @@ static int variant_json_init(amxc_var_t* const var) {
     retval = 0;
 
 exit:
+    if(retval != 0) {
+        free(var_json);
+    }
     return retval;
 }
 

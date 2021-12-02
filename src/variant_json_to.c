@@ -415,7 +415,7 @@ exit:
         if(var != NULL) {
             amxc_var_delete(&var);
         }
-        if((*reader)->parse) {
+        if((*reader != NULL) && ((*reader)->parse != NULL)) {
             yajl_free((*reader)->parse);
         }
         free(*reader);
@@ -436,7 +436,7 @@ ssize_t amxj_read(variant_json_t* const reader, int fd) {
     errno = 0;
     length = read(fd, buffer, AMXJ_READ_BUFFER_SIZE - 1);
     when_true(length < 0 && errno != EWOULDBLOCK, exit);
-    buffer[length] = 0;
+    *(buffer + length) = 0x00;
 
     if(errno == EWOULDBLOCK) {
         length = 0;
