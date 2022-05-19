@@ -272,7 +272,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
-- requires the latest version of lib_yajl v2.1.0
+- requires the latest version of libyajl v2.1.0
 
 ## Release 0.2.1 - 2020-10-19(18:54:39 +0000)
 
@@ -407,7 +407,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixes 
 
-- Do not overwrite install_lib_dir when already set
+- Do not overwrite install_libdir when already set
 - Makefiles to accommodate for archlinux pkgbuild
 
 ## Release 0.0.3 - 2019-11-23(12:50:55 +0000)
