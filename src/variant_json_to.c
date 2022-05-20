@@ -436,13 +436,13 @@ ssize_t amxj_read(variant_json_t* const reader, int fd) {
     errno = 0;
     length = read(fd, buffer, AMXJ_READ_BUFFER_SIZE - 1);
     when_true(length < 0 && errno != EWOULDBLOCK, exit);
-    *(buffer + length) = 0x00;
 
     if(errno == EWOULDBLOCK) {
         length = 0;
     } else if(length == 0) {
         reader->parse_state = amxj_reader_done;
     } else {
+        buffer[length] = 0x00;
         status = yajl_parse(reader->parse, buffer, length);
     }
 
