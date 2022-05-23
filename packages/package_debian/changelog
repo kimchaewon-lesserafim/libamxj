@@ -1,3 +1,11 @@
+libamxj (0.3.40) unstable; urgency=medium
+
+  * [Gitlab CI][Unit tests][valgrind] Pipeline doesn't stop when memory leaks are detected
+  * Update dependencies in .gitlab-ci.yml
+  * Issue: ambiorix/libraries/libamxj#15 Fix memory issue for out of bounds write in amxj_read() (fix)
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Mon, 23 May 2022 10:26:04 +0000
+
 libamxj (0.3.39) unstable; urgency=medium
 
   * Update dependencies in .gitlab-ci.yml

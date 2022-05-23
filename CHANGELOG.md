@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.40 - 2022-05-23(10:26:04 +0000)
+
+### Fixes
+
+- [Gitlab CI][Unit tests][valgrind] Pipeline doesn't stop when memory leaks are detected
+
+### Changes
+
+- Update dependencies in .gitlab-ci.yml
+
+### Other
+
+- Issue: ambiorix/libraries/libamxj#15 Fix memory issue for out of bounds write in amxj_read() (fix)
+
 ## Release v0.3.39 - 2022-05-19(14:44:32 +0000)
 
 ### Changes
