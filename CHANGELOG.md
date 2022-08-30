@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.44 - 2022-08-30(16:45:17 +0000)
+
+### Fixes
+
+- Due to change in libamxc a unit test is failing
+
 ## Release v0.3.43 - 2022-08-29(07:08:32 +0000)
 
 ### Changes
