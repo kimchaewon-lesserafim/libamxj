@@ -95,7 +95,7 @@ void test_variant_json_init(UNUSED void** state) {
 
     assert_ptr_not_equal(var.data.data, NULL);
     json_string = amxc_var_constcast(jstring_t, &var);
-    assert_ptr_equal(json_string, NULL);
+    assert_string_equal(json_string, "");
 
     amxc_var_clean(&var);
 }
