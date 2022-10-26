@@ -58,6 +58,10 @@
 **
 ****************************************************************************/
 
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
@@ -387,8 +391,18 @@ int variant_json_convert_to(amxc_var_t* const dest,
                                     amxc_string_get(&src_var_json->buffer, 0),
                                     amxc_string_text_length(&src_var_json->buffer),
                                     amxc_string_overwrite);
+    } else if(amxc_var_type_of(dest) == AMXC_VAR_ID_CSTRING) {
+        variant_json_t* src_var_json = (variant_json_t*) src->data.data;
+        free(dest->data.s);
+        amxc_string_trim(&src_var_json->buffer, NULL);
+        if(src_var_json->buffer.buffer[0] == '"') {
+            retval = variant_json_convert_to_any(dest, src);
+        } else {
+            dest->data.s = strdup(amxc_string_get(&src_var_json->buffer, 0));
+            retval = 0;
+        }
     } else {
-        return variant_json_convert_to_any(dest, src);
+        retval = variant_json_convert_to_any(dest, src);
     }
 
     return retval;

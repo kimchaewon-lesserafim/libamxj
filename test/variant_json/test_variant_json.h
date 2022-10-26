@@ -79,6 +79,7 @@ void test_variant_json_convert_to_null(void** state);
 void test_variant_json_convert_to_bool(void** state);
 void test_variant_json_convert_to_number(void** state);
 void test_variant_json_convert_to_double(void** state);
+void test_variant_json_convert_to_string(void** state);
 void test_variant_json_convert_to_any(void** state);
 void test_variant_json_cast(void** state);
 void test_variant_json_from_null_string(void** state);

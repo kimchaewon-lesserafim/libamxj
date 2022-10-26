@@ -615,6 +615,27 @@ void test_variant_json_convert_to_double(UNUSED void** state) {
     amxc_var_clean(&converted_var);
 }
 
+void test_variant_json_convert_to_string(UNUSED void** state) {
+    amxc_var_t var;
+    amxc_var_t converted_var;
+
+    amxc_var_init(&var);
+    amxc_var_init(&converted_var);
+
+    assert_int_equal(amxc_var_set(jstring_t, &var, "\"Hello world\""), 0);
+    assert_int_equal(amxc_var_convert(&converted_var, &var, AMXC_VAR_ID_CSTRING), 0);
+    assert_true(amxc_var_type_of(&converted_var) == AMXC_VAR_ID_CSTRING);
+    assert_string_equal(amxc_var_constcast(cstring_t, &converted_var), "Hello world");
+
+    assert_int_equal(amxc_var_set(jstring_t, &var, "[\"Hello\",\"world\",\"and\",\"anyone\",\"else\",\"in\",\"the\",\"universe\"]"), 0);
+    assert_int_equal(amxc_var_convert(&converted_var, &var, AMXC_VAR_ID_CSTRING), 0);
+    assert_true(amxc_var_type_of(&converted_var) == AMXC_VAR_ID_CSTRING);
+    assert_string_equal(amxc_var_constcast(cstring_t, &converted_var), "[\"Hello\",\"world\",\"and\",\"anyone\",\"else\",\"in\",\"the\",\"universe\"]");
+
+    amxc_var_clean(&var);
+    amxc_var_clean(&converted_var);
+}
+
 void test_variant_json_convert_to_any(UNUSED void** state) {
     amxc_var_t var;
     amxc_var_t converted_var;
