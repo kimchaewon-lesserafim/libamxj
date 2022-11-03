@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.47 - 2022-11-03(09:02:26 +0000)
+
+### Fixes
+
+- [AMX] JSON string cannot be sent as event data
+
+### Changes
+
+- Update dependencies in .gitlab-ci.yml
+
 ## Release v0.3.46 - 2022-10-05(11:49:24 +0000)
 
 ### Changes
