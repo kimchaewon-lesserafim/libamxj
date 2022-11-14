@@ -1,3 +1,9 @@
+libamxj (0.3.48) unstable; urgency=medium
+
+  * Update dependencies in .gitlab-ci.yml
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Mon, 14 Nov 2022 07:13:19 +0000
+
 libamxj (0.3.47) unstable; urgency=medium
 
   * [AMX] JSON string cannot be sent as event data
