@@ -70,16 +70,34 @@
 #include <amxj/amxj_variant.h>
 #include "variant_json_priv.h"
 
+static size_t buffer_size = 16384;
+
 typedef int (* amxj_convert_fn_t) (variant_json_t* const dest_var_json,
                                    const amxc_var_t* const src);
 
 static int variant_json_convert_from_impl(variant_json_t* const dest_var_json,
                                           const amxc_var_t* const src);
 
+
+static int variant_json_flush_buffer(variant_json_t* var_json) {
+    int retval = 0;
+    const char* buf = amxc_string_get(&var_json->buffer, 0);
+    size_t length = amxc_string_text_length(&var_json->buffer);
+
+    retval = write(var_json->fd, buf, length);
+
+    amxc_string_reset(&var_json->buffer);
+    return retval;
+}
+
 static void variant_json_print(void* ctx, const char* str, size_t len) {
     variant_json_t* var_json = (variant_json_t*) ctx;
 
-    var_json->length += write(var_json->fd, str, len);
+    var_json->length += len;
+    amxc_string_append(&var_json->buffer, str, len);
+    if(amxc_string_text_length(&var_json->buffer) > buffer_size) {
+        variant_json_flush_buffer(var_json);
+    }
 }
 
 static int variant_json_from_null(variant_json_t* const dest_var_json,
@@ -314,6 +332,7 @@ int amxj_writer_new(variant_json_t** writer, const amxc_var_t* const var) {
     when_null(*writer, exit);
     (*writer)->gen = yajl_gen_alloc(NULL);
     when_null((*writer)->gen, exit);
+    amxc_string_init(&(*writer)->buffer, buffer_size);
 
     yajl_gen_config((*writer)->gen, yajl_gen_beautify, 1);
     yajl_gen_config((*writer)->gen, yajl_gen_validate_utf8, 1);
@@ -345,6 +364,7 @@ ssize_t amxj_write(variant_json_t* const writer, int fd) {
 
     variant_json_convert_from_impl(writer, writer->var);
 
+    variant_json_flush_buffer(writer);
     retval = writer->length;
 
 exit:
@@ -356,6 +376,7 @@ void amxj_writer_delete(variant_json_t** writer) {
     when_null(*writer, exit);
 
     if(*writer) {
+        amxc_string_clean(&(*writer)->buffer);
         if((*writer)->gen) {
             yajl_gen_free((*writer)->gen);
         }
