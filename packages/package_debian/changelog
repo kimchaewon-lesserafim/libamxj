@@ -1,3 +1,10 @@
+libamxj (0.3.54) unstable; urgency=medium
+
+  * [AMX] Reduce write calls done in amxj_write
+  * Update dependencies in .gitlab-ci.yml
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Sat, 08 Apr 2023 17:04:54 +0000
+
 libamxj (0.3.53) unstable; urgency=medium
 
   * Update dependencies in .gitlab-ci.yml

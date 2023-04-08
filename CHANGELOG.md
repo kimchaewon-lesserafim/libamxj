@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.54 - 2023-04-08(17:04:53 +0000)
+
+### Fixes
+
+- [AMX] Reduce write calls done in amxj_write
+
+### Changes
+
+- Update dependencies in .gitlab-ci.yml
+
 ## Release v0.3.53 - 2023-01-30(16:37:18 +0000)
 
 ### Changes
