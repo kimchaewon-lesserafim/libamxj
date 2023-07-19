@@ -1,3 +1,10 @@
+libamxj (0.3.57) unstable; urgency=medium
+
+  * [libamxj]Add api doxygen documentation
+  * Update dependencies in .gitlab-ci.yml
+
+ -- SAH bot <sahbot@softathome.com>  Wed, 19 Jul 2023 10:48:38 +0000
+
 libamxj (0.3.56) unstable; urgency=medium
 
   * Update dependencies in .gitlab-ci.yml

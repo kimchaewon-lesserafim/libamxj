@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.57 - 2023-07-19(10:48:37 +0000)
+
+### Fixes
+
+- [libamxj]Add api doxygen documentation
+
+### Changes
+
+- Update dependencies in .gitlab-ci.yml
+
 ## Release v0.3.56 - 2023-05-10(08:33:08 +0000)
 
 ### Changes
