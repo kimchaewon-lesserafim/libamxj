@@ -212,8 +212,9 @@ static int variant_json_from_ts(variant_json_t* const dest_var_json,
                                 const amxc_var_t* const src) {
     int retval = -1;
     char ts_str[40];
+    int length = 0;
     amxc_ts_format(&src->data.ts, ts_str, 40);
-    int length = strlen(ts_str);
+    length = strlen(ts_str);
     when_true(yajl_gen_string(dest_var_json->gen,
                               (unsigned char*) ts_str, length) != yajl_gen_status_ok,
               exit);

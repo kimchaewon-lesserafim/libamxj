@@ -84,11 +84,13 @@ struct _variant_json_t {
     const amxc_var_t* var;
 };
 
-int PRIVATE variant_json_convert_from(amxc_var_t* const dest,
-                                      const amxc_var_t* const src);
+PRIVATE
+int variant_json_convert_from(amxc_var_t* const dest,
+                              const amxc_var_t* const src);
 
-int PRIVATE variant_json_convert_to(amxc_var_t* const dest,
-                                    const amxc_var_t* const src);
+PRIVATE
+int variant_json_convert_to(amxc_var_t* const dest,
+                            const amxc_var_t* const src);
 
 #ifdef __cplusplus
 }
