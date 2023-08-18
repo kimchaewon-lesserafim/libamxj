@@ -198,7 +198,7 @@ int amxc_var_set_jstring_t(amxc_var_t* const var, const char* const val) {
     yajl_status status = yajl_status_ok;
 
     when_null(var, exit);
-    when_null(val, exit);
+    when_str_empty(val, exit);
     when_failed(amxc_var_set_type(var, AMXC_VAR_ID_JSON), exit);
 
     length = strlen(val);

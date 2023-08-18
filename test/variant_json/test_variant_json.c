@@ -656,6 +656,27 @@ void test_variant_json_convert_to_any(UNUSED void** state) {
     amxc_var_clean(&converted_var);
 }
 
+void test_variant_json_convert_empty_string_to_any(UNUSED void** state) {
+    amxc_var_t var;
+    amxc_var_t converted_var;
+
+    amxc_var_init(&var);
+    amxc_var_init(&converted_var);
+
+    assert_int_not_equal(amxc_var_set(jstring_t, &var, ""), 0);
+    assert_int_equal(amxc_var_set(cstring_t, &var, ""), 0);
+    assert_int_equal(amxc_var_cast(&var, AMXC_VAR_ID_JSON), 0);
+
+    assert_int_equal(amxc_var_convert(&converted_var, &var, AMXC_VAR_ID_ANY), 0);
+    assert_string_equal(GET_CHAR(&converted_var, NULL), "");
+    assert_int_not_equal(amxc_var_convert(&converted_var, &var, AMXC_VAR_ID_UINT32), 0);
+
+    assert_int_equal(amxc_var_set(jstring_t, &var, "\"\""), 0);
+
+    amxc_var_clean(&var);
+    amxc_var_clean(&converted_var);
+}
+
 void test_variant_json_cast(UNUSED void** state) {
     amxc_var_t var;
 

@@ -347,6 +347,9 @@ static int variant_json_convert_to_any(amxc_var_t* const dest,
     var_json->parse = yajl_alloc(&jayl_parse_cb, NULL, var_json);
     when_null(var_json->parse, exit);
 
+    json_str = amxc_string_get(&var_json->buffer, 0);
+    when_str_empty(json_str, exit);
+
     amxc_lstack_clean(&var_json->var_stack, variant_list_it_free);
     amxc_lqueue_clean(&var_json->result_queue, variant_list_it_free);
     when_failed(amxc_lstack_push(&var_json->var_stack, &dest->lit), exit);
@@ -357,7 +360,6 @@ static int variant_json_convert_to_any(amxc_var_t* const dest,
         var_json->parse_state = amxj_reader_start_verify;
     }
 
-    json_str = amxc_string_get(&var_json->buffer, 0);
     status = yajl_parse(var_json->parse,
                         (const unsigned char*) json_str,
                         amxc_string_text_length(&var_json->buffer));
@@ -395,7 +397,7 @@ int variant_json_convert_to(amxc_var_t* const dest,
         variant_json_t* src_var_json = (variant_json_t*) src->data.data;
         free(dest->data.s);
         amxc_string_trim(&src_var_json->buffer, NULL);
-        if(src_var_json->buffer.buffer[0] == '"') {
+        if((src_var_json->buffer.buffer != NULL) && (src_var_json->buffer.buffer[0] == '"')) {
             retval = variant_json_convert_to_any(dest, src);
         } else {
             dest->data.s = strdup(amxc_string_get(&src_var_json->buffer, 0));
@@ -405,6 +407,7 @@ int variant_json_convert_to(amxc_var_t* const dest,
         retval = variant_json_convert_to_any(dest, src);
     }
 
+//exit:
     return retval;
 }
 
