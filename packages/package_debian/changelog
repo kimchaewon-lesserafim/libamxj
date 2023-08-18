@@ -1,3 +1,9 @@
+libamxj (0.3.58) unstable; urgency=medium
+
+  * casting empty jstring to any causes crash
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Fri, 18 Aug 2023 10:06:36 +0000
+
 libamxj (0.3.57) unstable; urgency=medium
 
   * [libamxj]Add api doxygen documentation

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.58 - 2023-08-18(10:06:35 +0000)
+
+### Fixes
+
+- casting empty jstring to any causes crash
+
 ## Release v0.3.57 - 2023-07-19(10:48:37 +0000)
 
 ### Fixes
