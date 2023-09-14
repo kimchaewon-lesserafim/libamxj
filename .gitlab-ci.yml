@@ -1,5 +1,5 @@
 variables:
-  BUILD_DEPS: libamxc=1.8.11 libyajl-dev
+  BUILD_DEPS: libamxc=1.8.12 libyajl-dev
   BUILD_TARGET: libamxj
   PC_DOC_GEN: "off"
 
