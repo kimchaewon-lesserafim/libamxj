@@ -78,7 +78,7 @@ static int variant_json_init(amxc_var_t* const var) {
     var_json->gen = yajl_gen_alloc(NULL);
     when_null(var_json->gen, exit);
 
-    amxc_string_init(&var_json->buffer, 0);
+    amxc_string_init(&var_json->buffer, 1024);
     amxc_lstack_init(&var_json->var_stack);
     amxc_lqueue_init(&var_json->result_queue);
 
