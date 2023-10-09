@@ -1,3 +1,9 @@
+libamxj (0.3.61) unstable; urgency=medium
+
+  * Improve and omptimize some parts for speed
+
+ -- Peter DEHERDT <peter.deherdt@softathome.com>  Mon, 09 Oct 2023 05:39:16 +0000
+
 libamxj (0.3.60) unstable; urgency=medium
 
   * Update dependencies in .gitlab-ci.yml
