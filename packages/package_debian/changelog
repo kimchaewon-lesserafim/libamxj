@@ -1,3 +1,9 @@
+libamxj (1.0.0) unstable; urgency=medium
+
+  * Avoid g++ compiler warning for new .add_value variant function pointer
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 30 Apr 2024 07:03:23 +0000
+
 libamxj (0.3.64) unstable; urgency=medium
 
   * Update dependencies in .gitlab-ci.yml
