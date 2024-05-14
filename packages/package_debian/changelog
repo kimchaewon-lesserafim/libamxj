@@ -1,3 +1,9 @@
+libamxj (1.0.1) unstable; urgency=medium
+
+  * [Security][ambiorix]Some libraries are not compiled with Fortify-Source
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 14 May 2024 10:36:23 +0000
+
 libamxj (1.0.0) unstable; urgency=medium
 
   * Avoid g++ compiler warning for new .add_value variant function pointer
