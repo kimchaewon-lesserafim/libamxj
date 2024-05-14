@@ -12,6 +12,7 @@ CFLAGS += -Werror -Wall -Wextra \
 		  $(addprefix -I ,$(INCDIR)) \
 		  -fprofile-arcs -ftest-coverage \
 		  -fkeep-inline-functions -fkeep-static-functions \
+		  -D_FORTIFY_SOURCE=2 -O2 \
 		  $(shell pkg-config --cflags cmocka)
 LDFLAGS += -fprofile-arcs -ftest-coverage \
            -fkeep-inline-functions -fkeep-static-functions \
