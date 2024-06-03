@@ -25,7 +25,7 @@ OBJECTS += $(addprefix $(OBJDIR)/,$(notdir $(VARIANTS:.c=.o)))
 CFLAGS += -Werror -Wall -Wextra \
           -Wformat=2 -Wshadow \
           -Wwrite-strings -Wredundant-decls \
-          -Wpedantic -Wmissing-declarations -D_FORTIFY_SOURCE=2 -O2 \
+          -Wpedantic -Wmissing-declarations \
           -fPIC -g3 $(addprefix -I ,$(INCDIRS))
 
 ifeq ($(CC_NAME),g++)

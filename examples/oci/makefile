@@ -9,7 +9,7 @@ CFLAGS += -Werror -Wall -Wextra \
           -Wwrite-strings -Wstrict-prototypes -Wold-style-definition \
           -Wredundant-decls -Wnested-externs -Wmissing-include-dirs \
 		  -Wpedantic -Wmissing-declarations \
-          --std=c18 -g3 -D_FORTIFY_SOURCE=2 -O2
+          --std=c18 -g3
 LDFLAGS += -lamxc -lamxj
 
 # targets
