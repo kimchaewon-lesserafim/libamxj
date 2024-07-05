@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.3 - 2024-07-05(10:21:01 +0000)
+
+### Other
+
+- Improve documentation and unit tests for amxj_write
+
 ## Release v1.0.2 - 2024-06-03(06:06:08 +0000)
 
 ## Release v1.0.1 - 2024-05-14(10:36:23 +0000)
