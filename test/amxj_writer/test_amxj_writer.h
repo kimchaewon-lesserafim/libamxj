@@ -59,5 +59,6 @@ void test_amxj_writer_new_delete(void** state);
 void test_amxj_writer_write_null_variant(void** state);
 void test_amxj_writer_write_list_variant(void** state);
 void test_amxj_writer_write_json_variant(void** state);
+void test_amxj_writer_write_empty(void** state);
 
 #endif // __TEST_AMXJ_WRITER_H__

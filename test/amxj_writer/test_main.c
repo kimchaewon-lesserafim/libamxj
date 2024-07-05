@@ -65,6 +65,7 @@ int main(void) {
         cmocka_unit_test(test_amxj_writer_write_null_variant),
         cmocka_unit_test(test_amxj_writer_write_list_variant),
         cmocka_unit_test(test_amxj_writer_write_json_variant),
+        cmocka_unit_test(test_amxj_writer_write_empty),
     };
     return cmocka_run_group_tests_name("amxj-writer", tests, NULL, NULL);
 }

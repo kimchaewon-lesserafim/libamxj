@@ -362,8 +362,7 @@ int amxj_writer_new(variant_json_t** writer, const amxc_var_t* const var);
    @param fd the file descriptor where the JSON string needs to be written to.
 
    @return
-   0 when successfully written the content of the variant as a JSON string to the file
-   descriptor, any other value indicates an error occurred.
+   the amount of bytes written to the JSON file in case of success, 0 in case no bytes were written
  */
 ssize_t amxj_write(variant_json_t* const writer, int fd);
 

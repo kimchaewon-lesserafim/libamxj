@@ -105,7 +105,7 @@ void test_amxj_writer_write_null_variant(UNUSED void** state) {
     assert_int_equal(amxj_writer_new(&writer, &var), 0);
     assert_ptr_not_equal(writer, NULL);
 
-    assert_int_not_equal(amxj_write(writer, fd), 0);
+    assert_true(amxj_write(writer, fd) > 0);
 
     amxj_writer_delete(&writer);
     assert_ptr_equal(writer, NULL);
@@ -128,7 +128,7 @@ void test_amxj_writer_write_list_variant(UNUSED void** state) {
     assert_int_equal(amxj_writer_new(&writer, &var2), 0);
     assert_ptr_not_equal(writer, NULL);
 
-    assert_int_not_equal(amxj_write(writer, fd), 0);
+    assert_true(amxj_write(writer, fd) > 0);
 
     amxj_writer_delete(&writer);
     assert_ptr_equal(writer, NULL);
@@ -149,10 +149,34 @@ void test_amxj_writer_write_json_variant(UNUSED void** state) {
     assert_int_equal(amxj_writer_new(&writer, &var), 0);
     assert_ptr_not_equal(writer, NULL);
 
-    assert_int_not_equal(amxj_write(writer, fd), 0);
+    assert_true(amxj_write(writer, fd) > 0);
 
     amxj_writer_delete(&writer);
     assert_ptr_equal(writer, NULL);
+
+    close(fd);
+    amxc_var_clean(&var);
+}
+
+void test_amxj_writer_write_empty(UNUSED void** state) {
+    variant_json_t* writer = NULL;
+    amxc_var_t var;
+    int fd = open("test_writer_empty.json", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+
+    amxc_var_init(&var);
+
+    assert_int_equal(amxj_write(writer, 1), 0);
+
+    // Will write 'null'
+    assert_int_equal(amxj_writer_new(&writer, &var), 0);
+    assert_true(amxj_write(writer, fd) > 0);
+    amxj_writer_delete(&writer);
+
+    // Will write the braces
+    amxc_var_set_type(&var, AMXC_VAR_ID_HTABLE);
+    assert_int_equal(amxj_writer_new(&writer, &var), 0);
+    assert_true(amxj_write(writer, fd) > 0);
+    amxj_writer_delete(&writer);
 
     close(fd);
     amxc_var_clean(&var);
