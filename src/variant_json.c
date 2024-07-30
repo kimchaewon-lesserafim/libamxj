@@ -201,6 +201,8 @@ int amxc_var_set_jstring_t(amxc_var_t* const var, const char* const val) {
     when_null(json_parse, exit);
     status = yajl_parse(json_parse, (const unsigned char*) val, length);
     when_true(status != yajl_status_ok, exit);
+    status = yajl_complete_parse(json_parse);
+    when_true(status != yajl_status_ok, exit);
 
     json_string = (variant_json_t*) var->data.data;
     amxc_string_set_at(&json_string->buffer,
