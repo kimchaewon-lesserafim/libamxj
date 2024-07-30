@@ -1,3 +1,9 @@
+libamxj (1.0.4) unstable; urgency=medium
+
+  * NOT-20 Unauthenticated Web UI Denial of Service
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 30 Jul 2024 16:07:41 +0000
+
 libamxj (1.0.3) unstable; urgency=medium
 
   * Improve documentation and unit tests for amxj_write

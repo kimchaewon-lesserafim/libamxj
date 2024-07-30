@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.4 - 2024-07-30(16:07:40 +0000)
+
+### Other
+
+- NOT-20 Unauthenticated Web UI Denial of Service
+
 ## Release v1.0.3 - 2024-07-05(10:21:01 +0000)
 
 ### Other
