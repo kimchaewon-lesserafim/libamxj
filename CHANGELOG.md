@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.5 - 2025-03-26(06:54:22 +0000)
+
+### Other
+
+- adapt synt to prpl-foundation
+- build hosttools in openwrt environment iso distillery
+
 ## Release v1.0.4 - 2024-07-30(16:07:40 +0000)
 
 ### Other

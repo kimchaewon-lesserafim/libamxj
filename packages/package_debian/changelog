@@ -1,3 +1,10 @@
+libamxj (1.0.5) unstable; urgency=medium
+
+  * adapt synt to prpl-foundation
+  * build hosttools in openwrt environment iso distillery
+
+ -- SAH bot <sahbot@softathome.com>  Wed, 26 Mar 2025 06:54:22 +0000
+
 libamxj (1.0.4) unstable; urgency=medium
 
   * NOT-20 Unauthenticated Web UI Denial of Service
