@@ -1,8 +1,6 @@
 variables:
-  BUILD_DEPS: libamxc libyajl-dev
-  BUILD_TARGET: libamxj
-  PC_DOC_GEN: "off"
+  PC_XC_WRT_DEFAULT: "on"
+  PC_UNIT_TESTS: "on"
 
 include:
-  - remote: 'https://gitlab.com/soft.at.home/ci/gitlab-ci/raw/main/ambiorix-default-pipeline.yml'
-
+  - remote: 'https://gitlab.com/prpl-foundation/tooling/yml-templates/raw/main/.component-pipeline.yml'
